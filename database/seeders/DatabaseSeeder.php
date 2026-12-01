@@ -62,7 +62,6 @@ class DatabaseSeeder extends Seeder
             BadgeSeeder::class,
             MilestoneBadgeSeeder::class,
             LearnQuestCurriculumSeeder::class,
-            LearnQuestWorldContentSeeder::class,
 
             PlanSeeder::class,
             LegacyAiCoursePreservationSeeder::class,

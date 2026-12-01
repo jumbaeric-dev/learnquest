@@ -20,6 +20,7 @@ class PublishedActivityContentValidator
         'project',
         'ai_chat',
         'coding_challenge',
+        'video',
     ];
 
     /**
@@ -70,6 +71,11 @@ class PublishedActivityContentValidator
                 'content.system_prompt' => ['required', 'string', 'min:10', 'max:3000'],
                 'content.goal' => ['required', 'string', 'min:10', 'max:500'],
             ],
+            'video' => [
+                'content.transcript' => ['required', 'string', 'min:10', 'max:10000'],
+                'content.video_url' => ['nullable', 'url:https', 'max:2048'],
+                'content.duration' => ['nullable', 'integer', 'min:0', 'max:7200'],
+            ],
             default => [],
         };
 
@@ -87,6 +93,9 @@ class PublishedActivityContentValidator
             'content.system_prompt.required' => 'A published AI activity must include its system prompt.',
             'content.goal.required' => 'A published AI activity must include its learning goal.',
             'content.goal.min' => 'The learning goal must contain at least 10 characters.',
+            'content.transcript.required' => 'A published video must include its script or transcript.',
+            'content.transcript.min' => 'The video transcript must contain at least 10 characters.',
+            'content.video_url.url' => 'The video link must be a secure https address.',
         ])->validate();
     }
 }

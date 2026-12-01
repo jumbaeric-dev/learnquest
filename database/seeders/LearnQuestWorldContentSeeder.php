@@ -10,6 +10,8 @@ class LearnQuestWorldContentSeeder extends Seeder
     {
         $this->call([
             MoneyFinancialWisdomWorldSeeder::class,
+            CodingRoboticsEngineeringWorldSeeder::class,
+            AIFutureIntelligenceWorldSeeder::class,
         ]);
     }
 }

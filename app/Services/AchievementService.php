@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Badge;
 use App\Models\Child;
+use App\Models\Subject;
 
 class AchievementService
 {
@@ -23,6 +24,7 @@ class AchievementService
       "criticalThinker",
       "problemSolver",
       "learnQuestLegend",
+      "worldBadges",
       "streakBadges",
     ];
 
@@ -196,6 +198,57 @@ class AchievementService
     }
 
     return array_filter([$this->awardBadge($child, "learnquest-legend")]);
+  }
+
+  /**
+   * World badges: "{world-slug}-explorer" after a first completed lesson
+   * in that world, "{world-slug}-champion" after a completed course in it.
+   * Worlds without a matching badge row award nothing.
+   */
+  protected function worldBadges(Child $child): array
+  {
+    $owned = $child
+      ->badges()
+      ->pluck("slug")
+      ->all();
+
+    $awarded = [];
+
+    $explorerWorlds = Subject::query()
+      ->whereHas(
+        "courses.modules.lessons.progress",
+        fn($query) => $query
+          ->where("child_id", $child->id)
+          ->where("completed", true)
+      )
+      ->pluck("slug");
+
+    foreach ($explorerWorlds as $slug) {
+      if (in_array("{$slug}-explorer", $owned, true)) {
+        continue;
+      }
+
+      $awarded[] = $this->awardBadge($child, "{$slug}-explorer");
+    }
+
+    $championWorlds = Subject::query()
+      ->whereHas(
+        "courses.courseProgress",
+        fn($query) => $query
+          ->where("child_id", $child->id)
+          ->where("completed", true)
+      )
+      ->pluck("slug");
+
+    foreach ($championWorlds as $slug) {
+      if (in_array("{$slug}-champion", $owned, true)) {
+        continue;
+      }
+
+      $awarded[] = $this->awardBadge($child, "{$slug}-champion");
+    }
+
+    return array_filter($awarded);
   }
 
   /**

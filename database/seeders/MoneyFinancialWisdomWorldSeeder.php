@@ -6,7 +6,7 @@ use Database\Seeders\Support\WorldContentSeeder;
 
 class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
 {
-    private const PENNY = 'You are Penny, a cheerful money guide for children aged 6 to 9. Answer in two or three short, simple sentences and finish with one friendly question.';
+    private const NOVA = 'You are Nova, a friendly learning buddy for children aged 6 to 9. Answer in two or three short, simple sentences and finish with one friendly question.';
 
     protected function worldSlug(): string
     {
@@ -37,6 +37,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
             'What Is Money?',
             'Discover why people invented money, how coins and notes show value, and how people earn it.',
             [
+                self::video(
+                    'Why Money Was Invented',
+                    "Picture a market a long time ago. Sam has a basket of eggs and wants a new hat. But the hat maker does not want eggs, she wants fish! So Sam walks to the fish seller, who wants apples, and the apple grower wants eggs. What a tangle! That is the trouble with bartering.\n\nNow picture a market with money. Sam sells the eggs for coins, then buys the hat with coins. Easy! Money works because everybody agrees it has value. That is why people invented it.",
+                    60
+                ),
                 self::lesson(
                     'Why Do We Use Money?',
                     'Find out how people traded before money and why money makes life easier.',
@@ -77,6 +82,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                     'Learn how coins and notes show their value and how to count money.',
                     ['Money Awareness', 'Number Sense'],
                     [
+                        self::video(
+                            'Counting Coins and Notes',
+                            "Look at these coins and notes. Each one has a number, and that number is its value. Here is a 10 note, a 5 coin, and a 2 coin. To find the total, add the values: 10 plus 5 is 15, and 15 plus 2 is 17. Start with the biggest value and count on.\n\nTry it with play money at home. Counting money is just adding, and you are already great at adding!",
+                            55
+                        ),
                         self::story(
                             'Counting Money',
                             "Money comes in different shapes. Coins are small, round, and made of metal. Notes are made of paper or plastic. Every coin and note has a number on it. That number tells its value, which means how much it is worth.\n\nA coin with a bigger number is worth more, even if it looks smaller. A note worth 10 can buy more than a coin worth 1.\n\nTo count money, add the values together. If you have a 5 coin, a 5 coin, and a 10 note, you add 5 + 5 + 10 = 20. You have 20 in all.\n\nDifferent countries use different money, but the idea is always the same: the number shows the value."
@@ -112,6 +122,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                     'Find out how people earn money by doing useful work.',
                     ['Earning and Work', 'Money Awareness'],
                     [
+                        self::video(
+                            'Jobs Around Town',
+                            "Let's take a trip around town. The baker bakes bread and sells it. The bus driver drives people to school and work. The doctor helps sick people feel better. The farmer grows food for everyone.\n\nEach person does useful work, and they earn money for it. That money is called income, and it pays for food, a home, and other needs. When you help at home and save up, you are learning how work and money are connected.",
+                            60
+                        ),
                         self::story(
                             'Money Comes From Work',
                             "Money does not grow on trees, and it does not appear from a machine by magic. Most people get money by working. A farmer grows food and sells it. A teacher helps children learn and gets paid. A bus driver takes people where they need to go and gets paid.\n\nWork means doing something useful for other people. The money people earn is called income. They use it to buy what their family needs.\n\nChildren can earn too! You might get money for a special job at home, or from a small job a grown-up agrees to. Some families give an allowance, which is money given regularly.\n\nEarning takes effort, so it is smart to treat money with care."
@@ -129,10 +144,10 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                             'Most people earn money by doing useful work.'
                         ),
                         self::aiChat(
-                            'Ask Penny About Jobs',
-                            'Ask Penny three questions about how people earn money.',
-                            'Ask Penny three questions about jobs. You could ask: What does a farmer do? How do bus drivers earn money? What job would be fun?',
-                            self::PENNY . ' Focus on jobs and how people earn money.'
+                            'Ask Nova About Jobs',
+                            'Ask Nova three questions about how people earn money.',
+                            'Ask Nova three questions about jobs. You could ask: What does a farmer do? How do bus drivers earn money? What job would be fun?',
+                            self::NOVA . ' Focus on jobs and how people earn money.'
                         ),
                     ]
                 ),
@@ -183,6 +198,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                     'Discover the things every person needs to stay safe and healthy.',
                     ['Needs and Wants'],
                     [
+                        self::video(
+                            'Needs Come First',
+                            "Imagine you are packing a bag for a camping trip, but the bag is small. What goes in first? Water, food, warm clothes, and a tent. Those are needs, things you must have to stay safe and healthy.\n\nA video game and sparkly stickers are fun, but they are wants. When space or money is limited, needs always go in the bag first. Ask yourself: could I stay safe and healthy without it?",
+                            60
+                        ),
                         self::story(
                             'What Do We Need?',
                             "A need is something you must have to stay alive, safe, and healthy. Everyone needs clean water, food, a safe place to live, clothes to keep warm or cool, and medicine when sick. Children also need school to learn.\n\nNeeds come first. When a family has only a little money, they spend it on needs before anything else.\n\nHere is a trick to spot a need. Ask yourself, 'Could I stay safe and healthy without it?' If the answer is no, it is a need."
@@ -218,6 +238,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                     'Learn what wants are and how a thing can be partly a need and partly a want.',
                     ['Needs and Wants'],
                     [
+                        self::video(
+                            'Need or Want?',
+                            "Let's play need or want! A sandwich when you are hungry: a need. A fancy cake with sprinkles: a want. A warm coat in winter: a need. A coat with your favourite cartoon on it? The coat is a need, and the cartoon is a want!\n\nSome things are a bit of both. When you decide what to buy, think about the need part first, then the want part. Wants make life fun, and they are not bad at all.",
+                            60
+                        ),
                         self::story(
                             'Wants Are Fun, Too',
                             "A want is something that would be nice to have, but you can be safe and healthy without it. Toys, treats, games, and fancy shoes are usually wants. Wants are not bad! They make life fun.\n\nSome things are a bit of both. Ana needs shoes to protect her feet, but she only wants a special pair that lights up. The shoes are a need. The lights are a want.\n\nWhen money is limited, families take care of needs first. Then, if there is money left over, they can choose some wants."
@@ -252,6 +277,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                     'Learn about trade-offs and a simple way to choose before you spend.',
                     ['Needs and Wants', 'Decision Making'],
                     [
+                        self::video(
+                            'Stop, Think, Choose in Action',
+                            "Leo is in a shop with 10 coins. He sees a comic and a ball, and both cost 10. He cannot buy both. Watch what Leo does.\n\nSTOP: he takes a breath and does not grab. THINK: is it a need or a want? Which will I enjoy for longer? How will I feel tomorrow? CHOOSE: he picks the ball, because he plays outside every day. Leo is happy with his choice because he thought first.",
+                            65
+                        ),
                         self::story(
                             'Stop, Think, Choose',
                             "We cannot buy everything, so we have to choose. When you choose one thing, you give up the other. This is called a trade-off.\n\nLeo has 10 coins. He wants a 10-coin comic book and a 10-coin ball. If he buys the comic, he cannot buy the ball with those coins.\n\nUse Stop, Think, Choose. STOP means do not rush. THINK means ask: Is it a need or a want? How much does it cost? How will I feel tomorrow? CHOOSE means pick what matters most to you.\n\nA smart choice is not always the cheapest or the most exciting. It is the one that fits what matters most."
@@ -269,10 +299,10 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                             'STOP reminds you to pause before spending.'
                         ),
                         self::aiChat(
-                            'Penny\'s Choosing Game',
-                            'Choose between two items and explain your choice to Penny.',
-                            'Penny will give you two items that cost the same. Use Stop, Think, Choose, then tell Penny which you would pick and why.',
-                            self::PENNY . ' Offer the child a choice between two items that cost the same, ask them to use Stop, Think, Choose, and ask why they chose. Never say a choice is wrong.'
+                            'Nova\'s Choosing Game',
+                            'Choose between two items and explain your choice to Nova.',
+                            'Ask Nova to give you two items that cost the same. Use Stop, Think, Choose, then tell Nova which one you would pick and why.',
+                            self::NOVA . ' Offer the child a choice between two items that cost the same, ask them to use Stop, Think, Choose, and ask why they chose. Never say a choice is wrong.'
                         ),
                     ]
                 ),
@@ -323,6 +353,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                     'Find out what saving means and why it helps.',
                     ['Saving and Budgeting'],
                     [
+                        self::video(
+                            'The Patient Piggy Bank',
+                            "Meet Kim and her piggy bank. Every day Kim puts one coin inside. After one day: one coin. After three days: three coins. After seven days: seven coins! The pile grows a little at a time.\n\nWhen Kim sees a puzzle she really wants, she has enough coins because she was patient. Saving means keeping some money for later, for a goal, for a surprise, or for the future.",
+                            60
+                        ),
                         self::story(
                             'Saving for Later',
                             "Saving means keeping some of your money for later instead of spending it all now. There are three big reasons to save.\n\nFirst, for a goal, like a bicycle that costs more than you have today. Second, for surprises, like a broken bike tyre or a family emergency. Third, for the future, when you are older.\n\nSaving takes patience. You wait, and the reward is bigger. Even small amounts add up. If you save 1 coin every day, you will have 7 coins after one week."
@@ -357,6 +392,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                     'Practise working out how long it takes to reach a savings goal.',
                     ['Saving and Budgeting', 'Number Sense'],
                     [
+                        self::video(
+                            'Climbing the Savings Ladder',
+                            "Mia wants a kite that costs 40 coins. She saves 5 coins each week. Watch her ladder: week 1, 5 coins. Week 2, 10. Week 3, 15, and she keeps climbing until week 8, when she reaches 40 and buys her kite!\n\nTo work out how much more you need, subtract: 40 take away 25 is 15. A savings ladder helps you see your progress and stay excited.",
+                            60
+                        ),
                         self::story(
                             'Mia\'s Kite',
                             "A savings goal has two parts: what you want to buy and how much it costs.\n\nMia wants a kite that costs 40 coins. Each week she gets 5 coins and saves all of it. After 1 week she has 5. After 2 weeks she has 10. She keeps counting: 15, 20, 25, 30, 35, 40. That took 8 weeks.\n\nMia can reach her goal faster if she saves a little more each week or earns extra. A chart helps, because you can colour in a step each time you save and watch your progress grow."
@@ -392,6 +432,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                     'Learn where savings can be kept safe and what a bank does.',
                     ['Saving and Budgeting', 'Financial Responsibility'],
                     [
+                        self::video(
+                            'Where Savings Sleep Safely',
+                            "Where should your savings sleep at night? A jar on a shelf is okay, but coins can get lost. A bank helps keep money safe, and a grown-up can help you open a savings account.\n\nSome banks add a little extra money called interest, as a thank-you for keeping your money there. Over time, your savings can grow. Always save with a trusted grown-up helping you, and keep how much you have private.",
+                            60
+                        ),
                         self::story(
                             'The Safe Place',
                             "Where should savings go? A piggy bank or a jar at home keeps money close. But coins can be lost, forgotten, or spent by mistake.\n\nMany families use a bank. A bank is a business that helps keep money safe. A grown-up can open a savings account for a child.\n\nSome banks add a little extra money to savings as a thank-you for keeping money there. That extra money is called interest. Over time, savings can grow.\n\nAlways save with a trusted grown-up helping you, and never tell strangers how much money you have."
@@ -409,10 +454,10 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                             'Interest is extra money added to savings.'
                         ),
                         self::aiChat(
-                            'Ask Penny About Safe Savings',
-                            'Ask Penny why a grown-up should help with savings and where money is safe.',
-                            'Ask Penny: Where can I keep my savings safe? Why should I ask a grown-up to help me?',
-                            self::PENNY . ' Focus on safe places to keep savings and why a trusted grown-up should help.'
+                            'Ask Nova About Safe Savings',
+                            'Ask Nova why a grown-up should help with savings and where money is safe.',
+                            'Ask Nova: Where can I keep my savings safe? Why should I ask a grown-up to help me?',
+                            self::NOVA . ' Focus on safe places to keep savings and why a trusted grown-up should help.'
                         ),
                     ]
                 ),
@@ -463,6 +508,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                     'Learn how to compare prices and think about value before you buy.',
                     ['Spending Decisions', 'Number Sense'],
                     [
+                        self::video(
+                            'Be a Price Detective',
+                            "Lina needs a notebook. At Shop A it costs 8 coins. At Shop B the very same notebook costs 6 coins. Lina saves 2 coins by choosing Shop B, so she can put those coins in her savings jar.\n\nBut careful: the cheapest is not always best. A pencil that breaks right away costs more in the end. Ask: is it the same item, will it last, and do I really need it?",
+                            65
+                        ),
                         self::story(
                             'The Price Detective',
                             "Before you buy something, compare! The same item can cost different amounts in different places. Lina needs a notebook. Shop A sells it for 8 coins. Shop B sells the very same one for 6 coins. Lina saves 2 coins by choosing Shop B.\n\nBut the cheapest item is not always the best. A very cheap pencil that snaps right away may cost more in the end, because Lina must buy another one.\n\nValue means getting the best result for your money. Ask: Is it the same item? Will it last? Do I really need it?"
@@ -497,6 +547,11 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                     'Learn how money, time, and kindness can help others.',
                     ['Generosity and Sharing'],
                     [
+                        self::video(
+                            'The Three Jars',
+                            "Here are three jars: Spend, Save, and Share. When Ana gets 10 coins, she puts 5 in Spend for things she wants now, 3 in Save for a bigger goal, and 2 in Share to help others, maybe for a food drive.\n\nSharing is not just about money. You can share your time and kindness too. Every coin has a job, and Ana decides her jar amounts with a grown-up.",
+                            60
+                        ),
                         self::story(
                             'Three Jars',
                             "Money can help other people, too. Giving means sharing some of what you have to help someone or support a good cause, such as a food drive, a neighbour, or an animal shelter.\n\nYou can give more than money. You can give your time and your kindness.\n\nMany children use three jars. The SPEND jar is for things you want now. The SAVE jar is for goals later. The SHARE jar is for helping others. If you get 10 coins, you might put 5 in Spend, 3 in Save, and 2 in Share. You decide the amounts with a grown-up."
@@ -527,10 +582,15 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                 ),
 
                 self::lesson(
-                    'Money Safety',
+                    'Keeping Money Safe',
                     'Learn how to protect money and spot tricks and scams.',
                     ['Financial Responsibility', 'Online Privacy and Security'],
                     [
+                        self::video(
+                            'Spot the Money Trick',
+                            "Watch out for money tricks! A message pops up: you won a prize, send your family's bank number! Stop. Real prizes never need your secret numbers.\n\nAnother message says: click now for free game coins, and type your password! That is a trick too, and it tries to make you hurry. Bank numbers and PINs are secrets for you and a trusted grown-up only. If something feels strange, tell a grown-up. Asking for help is always smart.",
+                            65
+                        ),
                         self::story(
                             'Keep Your Money Safe',
                             "Money is valuable, so we protect it. Here are the safety rules.\n\nOne: keep money and cards in a safe place. Two: bank numbers and PINs are secret. Share them only with a trusted grown-up in your family, and never with friends or people online. Three: never buy anything online or type payment details without a grown-up.\n\nFour: watch out for tricks. A scam is a trick to take your money or secrets. If a message says 'You won a prize! Send your family's bank number!' it is probably a scam. If something sounds too good to be true, it usually is.\n\nFive: if you lose money or feel unsure, tell a trusted grown-up. Asking for help is always a smart choice."
@@ -622,15 +682,16 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                                 'Show your plan to a grown-up.',
                             ]
                         ),
+
                         self::aiChat(
-                            'Show Penny Your Plan',
-                            'Tell Penny about your Money Plan and what you chose to save for.',
-                            'Tell Penny about your plan. What are you saving for? Why did you choose to share the amount you did?',
-                            self::PENNY . ' Celebrate the child\'s plan, ask what they are saving for, and ask one thoughtful question about their choices.'
+                            'Show Nova Your Plan',
+                            'Tell Nova about your Money Plan and what you chose to save for.',
+                            'Tell Nova about your plan. What are you saving for? Why did you choose to share the amount you did?',
+                            self::NOVA . ' Celebrate the child\'s plan, ask what they are saving for, and ask one thoughtful question about their choices.'
                         ),
                     ],
                     10,
-                    15
+                    12
                 ),
 
                 self::lesson(
@@ -688,7 +749,7 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
                         ),
                     ],
                     12,
-                    30
+                    12
                 ),
             ]
         );

@@ -18,28 +18,30 @@ use RuntimeException;
 /**
  * Shared engine for every world content seeder.
  *
- * A world seeder only describes content. This class validates it,
- * writes it, links skills, and is safe to run repeatedly.
+ * A world seeder only describes content. This class validates it against
+ * the same rules as PublishedActivityContentValidator, writes it, links
+ * skills, and is safe to run repeatedly.
+ *
+ * XP: a child earns only each activity's xp_reward (see
+ * ActivityProgressService). A lesson's xp_reward is therefore the sum of
+ * its activities, so the XP shown on screen matches what is awarded.
  */
 abstract class WorldContentSeeder extends Seeder
 {
-    // XP economy. Level = floor(xp / 100) + 1, so a full course
-    // is tuned to roughly 650 XP. Move to config/learnquest.php if preferred.
     protected const XP_STORY = 3;
+    protected const XP_VIDEO = 5;
     protected const XP_QUIZ = 5;
     protected const XP_PROJECT = 10;
     protected const XP_AI_CHAT = 8;
     protected const XP_CODING = 10;
-    protected const XP_LESSON = 10;
-    protected const XP_CHECKUP_LESSON = 20;
 
-    // Matches the weight used by LearnQuestCurriculumSeeder.
     protected const SKILL_WEIGHT = 1;
 
     protected const AGE_GROUPS = ['3-5', '6-9', '10-14'];
 
     protected const ACTIVITY_TYPES = [
         'story',
+        'video',
         'quiz',
         'project',
         'ai_chat',
@@ -49,10 +51,11 @@ abstract class WorldContentSeeder extends Seeder
     protected const AI_SAFETY_RULES = 'Be kind and encouraging. Never ask for or accept real names, addresses, phone numbers, passwords, bank details, or photos. Stay on the lesson topic. If the child seems upset or unsafe, gently suggest talking to a trusted grown-up.';
 
     /**
-     * New records are published on first seed so children can use them.
-     * Existing records keep whatever publish status an admin gave them.
+     * Every seeded course, lesson, and activity is published (and re-published
+     * on each run) so children can use it. Set to false in a world seeder to
+     * let admins control publishing in Filament instead.
      */
-    protected bool $publishOnCreate = true;
+    protected bool $publishContent = true;
 
     abstract protected function worldSlug(): string;
 
@@ -61,11 +64,25 @@ abstract class WorldContentSeeder extends Seeder
      */
     abstract protected function courses(): array;
 
+    /**
+     * Optional https video links keyed by video activity title.
+     * A link set here wins; otherwise a link already saved in the
+     * database (for example through Filament) is kept.
+     *
+     * @return array<string, string>
+     */
+    protected function videoUrls(): array
+    {
+        return [];
+    }
+
     public function run(): void
     {
         $courses = $this->courses();
+        $videoUrls = $this->videoUrls();
 
         $this->validate($courses);
+        $this->validateVideoUrls($videoUrls);
 
         $subject = Subject::query()
             ->where('slug', $this->worldSlug())
@@ -87,7 +104,7 @@ abstract class WorldContentSeeder extends Seeder
             'xp' => 0,
         ];
 
-        DB::transaction(function () use ($courses, $subject, $skills, &$totals): void {
+        DB::transaction(function () use ($courses, $subject, $skills, $videoUrls, &$totals): void {
             foreach ($courses as $courseIndex => $courseDef) {
                 $course = $this->persist(
                     Course::class,
@@ -137,9 +154,19 @@ abstract class WorldContentSeeder extends Seeder
                             true
                         );
                         $totals['lessons']++;
-                        $totals['xp'] += $lessonDef['xp'];
 
                         foreach ($lessonDef['activities'] as $activityIndex => $activityDef) {
+                            $content = $activityDef['content'];
+
+                            if ($activityDef['type'] === 'video') {
+                                $content = $this->withVideoUrl(
+                                    $content,
+                                    $activityDef['title'],
+                                    $lesson,
+                                    $videoUrls
+                                );
+                            }
+
                             $activity = $this->persist(
                                 LessonActivity::class,
                                 [
@@ -148,7 +175,7 @@ abstract class WorldContentSeeder extends Seeder
                                 ],
                                 [
                                     'activity_type' => $activityDef['type'],
-                                    'content' => $activityDef['content'],
+                                    'content' => $content,
                                     'position' => $activityIndex + 1,
                                     'xp_reward' => $activityDef['xp'],
                                 ],
@@ -173,7 +200,7 @@ abstract class WorldContentSeeder extends Seeder
         });
 
         $this->command?->info(sprintf(
-            '%s: %d course(s), %d modules, %d lessons, %d activities, %d total XP available.',
+            '%s: %d course(s), %d modules, %d lessons, %d activities, %d XP earnable.',
             $this->worldSlug(),
             $totals['courses'],
             $totals['modules'],
@@ -184,7 +211,42 @@ abstract class WorldContentSeeder extends Seeder
     }
 
     /**
+     * Apply the seeder's video link, or keep one already saved in the database.
+     *
+     * @param  array<string, mixed>  $content
+     * @param  array<string, string>  $videoUrls
+     * @return array<string, mixed>
+     */
+    private function withVideoUrl(array $content, string $title, Lesson $lesson, array $videoUrls): array
+    {
+        if (filled($videoUrls[$title] ?? null)) {
+            $content['video_url'] = $videoUrls[$title];
+
+            return $content;
+        }
+
+        if (empty($content['video_url'])) {
+            $existing = LessonActivity::query()
+                ->where('lesson_id', $lesson->id)
+                ->where('title', $title)
+                ->first();
+
+            $kept = data_get($existing?->content, 'video_url');
+
+            if (filled($kept)) {
+                $content['video_url'] = $kept;
+            }
+        }
+
+        return $content;
+    }
+
+    /**
      * Create or update a record. On first create, optionally publish it.
+     *
+     * @param  class-string<Model>  $modelClass
+     * @param  array<string, mixed>  $identity
+     * @param  array<string, mixed>  $attributes
      */
     private function persist(
         string $modelClass,
@@ -192,6 +254,10 @@ abstract class WorldContentSeeder extends Seeder
         array $attributes,
         bool $publishable = false
     ): Model {
+        if ($publishable) {
+            $attributes['is_published'] = $this->publishContent;
+        }
+
         $record = $modelClass::query()->where($identity)->first();
 
         if ($record) {
@@ -200,15 +266,12 @@ abstract class WorldContentSeeder extends Seeder
             return $record;
         }
 
-        $attributes = array_merge($identity, $attributes);
-
-        if ($publishable) {
-            $attributes['is_published'] = $this->publishOnCreate;
-        }
-
-        return $modelClass::query()->create($attributes);
+        return $modelClass::query()->create(array_merge($identity, $attributes));
     }
 
+    /**
+     * @param  array<int, array<string, mixed>>  $courses
+     */
     private function loadSkills(array $courses): Collection
     {
         $names = [];
@@ -249,6 +312,22 @@ abstract class WorldContentSeeder extends Seeder
         return $skills;
     }
 
+    /**
+     * @param  array<string, string>  $videoUrls
+     */
+    private function validateVideoUrls(array $videoUrls): void
+    {
+        foreach ($videoUrls as $title => $url) {
+            $this->check(
+                str_starts_with((string) $url, 'https://'),
+                "videoUrls() entry '{$title}' must be an https link."
+            );
+        }
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $courses
+     */
     private function validate(array $courses): void
     {
         $this->check($courses !== [], 'courses() must return at least one course.');
@@ -310,28 +389,83 @@ abstract class WorldContentSeeder extends Seeder
                         );
                         $activityTitles[] = $activity['title'];
 
-                        if ($activity['type'] === 'quiz') {
-                            $content = $activity['content'];
-                            $options = $content['options'] ?? [];
-
-                            $this->check(
-                                filled($content['question'] ?? null),
-                                "{$ap}: quiz question is required."
-                            );
-                            $this->check(
-                                count($options) >= 2 && count($options) <= 4,
-                                "{$ap}: quiz needs 2 to 4 options."
-                            );
-                            $this->check(
-                                is_int($content['answer'] ?? null)
-                                    && array_key_exists($content['answer'], $options),
-                                "{$ap}: quiz answer index is out of range."
-                            );
-                        }
+                        $this->validateActivityContent($activity, $ap);
                     }
                 }
             }
         }
+    }
+
+    /**
+     * Mirror the publish rules in PublishedActivityContentValidator and
+     * PublishedQuizValidator so seeded content can also be re-saved in Filament.
+     *
+     * @param  array<string, mixed>  $activity
+     */
+    private function validateActivityContent(array $activity, string $path): void
+    {
+        $content = $activity['content'] ?? [];
+
+        match ($activity['type']) {
+            'quiz' => $this->validateQuiz($content, $path),
+            'story' => $this->check(
+                mb_strlen((string) ($content['story_text'] ?? '')) >= 10,
+                "{$path}: story_text must be at least 10 characters."
+            ),
+            'video' => $this->check(
+                mb_strlen((string) ($content['transcript'] ?? '')) >= 10
+                    && (empty($content['video_url']) || str_starts_with((string) $content['video_url'], 'https://')),
+                "{$path}: video needs a transcript (10+ characters) and, if set, an https video_url."
+            ),
+            'project' => $this->check(
+                mb_strlen((string) ($content['project_description'] ?? '')) >= 10,
+                "{$path}: project_description must be at least 10 characters."
+            ),
+            'coding_challenge' => $this->check(
+                mb_strlen((string) ($content['challenge'] ?? '')) >= 10
+                    && in_array($content['difficulty'] ?? 'easy', ['easy', 'medium', 'hard'], true),
+                "{$path}: challenge needs 10+ characters and difficulty easy, medium or hard."
+            ),
+            'ai_chat' => $this->check(
+                mb_strlen((string) ($content['system_prompt'] ?? '')) >= 10
+                    && mb_strlen((string) ($content['system_prompt'] ?? '')) <= 3000
+                    && mb_strlen((string) ($content['goal'] ?? '')) >= 10
+                    && mb_strlen((string) ($content['goal'] ?? '')) <= 500,
+                "{$path}: ai_chat needs a system_prompt (10-3000 chars) and a goal (10-500 chars)."
+            ),
+        };
+    }
+
+    /**
+     * @param  array<string, mixed>  $content
+     */
+    private function validateQuiz(array $content, string $path): void
+    {
+        $options = array_values($content['options'] ?? []);
+
+        $labels = array_map(
+            static fn(array $option): string => mb_strtolower(trim((string) ($option['option'] ?? ''))),
+            $options
+        );
+
+        $this->check(
+            filled($content['question'] ?? null) && mb_strlen($content['question']) <= 1000,
+            "{$path}: quiz question is required (max 1000 characters)."
+        );
+        $this->check(
+            count($options) >= 2 && count($options) <= 6 && ! in_array('', $labels, true),
+            "{$path}: quiz needs 2 to 6 options with text."
+        );
+        $this->check(
+            count($labels) === count(array_unique($labels)),
+            "{$path}: quiz options must be distinct."
+        );
+        $this->check(
+            is_int($content['answer'] ?? null)
+                && $content['answer'] >= 0
+                && $content['answer'] < count($options),
+            "{$path}: quiz answer index is out of range."
+        );
     }
 
     private function check(bool $condition, string $message): void
@@ -347,6 +481,10 @@ abstract class WorldContentSeeder extends Seeder
     |--------------------------------------------------------------------------
     */
 
+    /**
+     * @param  array<int, array<string, mixed>>  $modules
+     * @return array<string, mixed>
+     */
     protected static function course(
         string $title,
         string $description,
@@ -363,6 +501,10 @@ abstract class WorldContentSeeder extends Seeder
         ];
     }
 
+    /**
+     * @param  array<int, array<string, mixed>>  $lessons
+     * @return array<string, mixed>
+     */
     protected static function module(string $title, string $description, array $lessons): array
     {
         return [
@@ -372,13 +514,19 @@ abstract class WorldContentSeeder extends Seeder
         ];
     }
 
+    /**
+     * Lesson XP is the sum of its activities' XP.
+     *
+     * @param  array<int, string>  $skills
+     * @param  array<int, array<string, mixed>>  $activities
+     * @return array<string, mixed>
+     */
     protected static function lesson(
         string $title,
         string $summary,
         array $skills,
         array $activities,
-        int $minutes = 8,
-        ?int $xp = null
+        int $minutes = 8
     ): array {
         $quizNumber = 0;
 
@@ -395,12 +543,16 @@ abstract class WorldContentSeeder extends Seeder
             'skills' => $skills,
             'activities' => $activities,
             'minutes' => $minutes,
-            'xp' => $xp ?? self::XP_LESSON,
+            'xp' => array_sum(array_column($activities, 'xp')),
         ];
     }
 
     /**
      * A lesson made only of quiz questions, used as a module test.
+     *
+     * @param  array<int, string>  $skills
+     * @param  array<int, array<string, mixed>>  $quizzes
+     * @return array<string, mixed>
      */
     protected static function checkup(
         string $title,
@@ -408,9 +560,12 @@ abstract class WorldContentSeeder extends Seeder
         array $skills,
         array $quizzes
     ): array {
-        return self::lesson($title, $summary, $skills, $quizzes, 6, self::XP_CHECKUP_LESSON);
+        return self::lesson($title, $summary, $skills, $quizzes, 6);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected static function story(string $title, string $text): array
     {
         return [
@@ -424,6 +579,40 @@ abstract class WorldContentSeeder extends Seeder
         ];
     }
 
+    /**
+     * A video lesson. The narration script doubles as read-along text, so the
+     * activity works before a video link is added.
+     *
+     * @return array<string, mixed>
+     */
+    protected static function video(
+        string $title,
+        string $transcript,
+        int $duration = 0,
+        ?string $url = null
+    ): array {
+        $content = ['transcript' => $transcript];
+
+        if ($duration > 0) {
+            $content['duration'] = $duration;
+        }
+
+        if ($url !== null) {
+            $content['video_url'] = $url;
+        }
+
+        return [
+            'type' => 'video',
+            'title' => $title,
+            'xp' => self::XP_VIDEO,
+            'content' => $content,
+        ];
+    }
+
+    /**
+     * @param  array<int, string>  $options
+     * @return array<string, mixed>
+     */
     protected static function quiz(
         string $question,
         array $options,
@@ -434,7 +623,7 @@ abstract class WorldContentSeeder extends Seeder
         $content = [
             'question' => $question,
             'options' => array_map(
-                static fn (string $option): array => ['option' => $option],
+                static fn(string $option): array => ['option' => $option],
                 $options
             ),
             'answer' => $answer,
@@ -452,6 +641,10 @@ abstract class WorldContentSeeder extends Seeder
         ];
     }
 
+    /**
+     * @param  array<int, string>  $steps
+     * @return array<string, mixed>
+     */
     protected static function project(string $title, string $description, array $steps): array
     {
         $lines = [];
@@ -471,6 +664,12 @@ abstract class WorldContentSeeder extends Seeder
         ];
     }
 
+    /**
+     * The activity page shows only the instructions text, so the child is
+     * pointed to Nova, the app's chat companion, to do the chatting.
+     *
+     * @return array<string, mixed>
+     */
     protected static function aiChat(
         string $title,
         string $goal,
@@ -484,11 +683,15 @@ abstract class WorldContentSeeder extends Seeder
             'content' => [
                 'system_prompt' => $persona . ' ' . self::AI_SAFETY_RULES,
                 'goal' => $goal,
-                'instructions' => $opener,
+                'instructions' => 'Open the ✨ menu and tap Ask Nova. ' . $opener,
             ],
         ];
     }
 
+    /**
+     * @param  array<int, string>  $hints
+     * @return array<string, mixed>
+     */
     protected static function challenge(
         string $title,
         string $challenge,

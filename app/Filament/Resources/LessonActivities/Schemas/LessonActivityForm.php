@@ -15,10 +15,10 @@ class LessonActivityForm
 {
     public static function configure(Schema $schema): Schema
     {
-        $isPublishedType = fn (Get $get, string $type): bool =>
-            $get('activity_type') === $type && (bool) $get('is_published');
+        $isPublishedType = fn(Get $get, string $type): bool =>
+        $get('activity_type') === $type && (bool) $get('is_published');
 
-        $isPublishedQuiz = fn (Get $get): bool => $isPublishedType($get, 'quiz');
+        $isPublishedQuiz = fn(Get $get): bool => $isPublishedType($get, 'quiz');
 
         return $schema
             ->components([
@@ -36,7 +36,7 @@ class LessonActivityForm
 
                         Select::make('activity_type')
                             ->options([
-                                'video' => 'Video (draft only — player not implemented)',
+                                'video' => 'Video',
                                 'story' => 'Story',
                                 'quiz' => 'Quiz',
                                 'audio' => 'Audio (draft only — player not implemented)',
@@ -47,7 +47,7 @@ class LessonActivityForm
                                 'coding_challenge' => 'Coding Challenge',
                                 'project' => 'Project',
                             ])
-                            ->helperText('Video, audio, drag-and-drop, drawing, and flashcard activities can be saved as drafts, but cannot be published until their learner experiences are implemented.')
+                            ->helperText('Audio, drag-and-drop, drawing, and flashcard activities can be saved as drafts, but cannot be published until their learner experiences are implemented.')
                             ->live()
                             ->required(),
 
@@ -61,26 +61,29 @@ class LessonActivityForm
 
                 Section::make('Activity Content')
                     ->schema([
-                        // VIDEO: draft-only until the learner screen supports a player.
-                        TextInput::make('content.video_url')
-                            ->label('Video URL')
-                            ->url()
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'video'),
+                        // VIDEO: an https link (YouTube, Vimeo, .mp4/.webm) plays in the learner page.
+                        // The transcript is shown as read-along text and is required to publish.
+                        Textarea::make('content.transcript')
+                            ->label('Video script / transcript')
+                            ->rows(8)
+                            ->required(fn(Get $get): bool => $isPublishedType($get, 'video'))
+                            ->minLength(fn(Get $get): ?int => $isPublishedType($get, 'video') ? 10 : null)
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'video'),
 
                         TextInput::make('content.duration')
                             ->numeric()
                             ->minValue(0)
                             ->label('Duration (seconds)')
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'video'),
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'video'),
 
                         // STORY
                         Textarea::make('content.story_text')
                             ->label('Story')
                             ->rows(8)
-                            ->required(fn (Get $get): bool => $isPublishedType($get, 'story'))
-                            ->minLength(fn (Get $get): ?int => $isPublishedType($get, 'story') ? 10 : null)
+                            ->required(fn(Get $get): bool => $isPublishedType($get, 'story'))
+                            ->minLength(fn(Get $get): ?int => $isPublishedType($get, 'story') ? 10 : null)
                             ->maxLength(10000)
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'story'),
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'story'),
 
                         // QUIZ
                         Textarea::make('content.question')
@@ -88,7 +91,7 @@ class LessonActivityForm
                             ->rows(3)
                             ->maxLength(1000)
                             ->required($isPublishedQuiz)
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'quiz'),
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'quiz'),
 
                         Repeater::make('content.options')
                             ->label('Answer Options')
@@ -100,8 +103,8 @@ class LessonActivityForm
                                     ->live(onBlur: true),
                             ])
                             ->required($isPublishedQuiz)
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'quiz')
-                            ->minItems(fn (Get $get): int => $isPublishedQuiz($get) ? 2 : 0)
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'quiz')
+                            ->minItems(fn(Get $get): int => $isPublishedQuiz($get) ? 2 : 0)
                             ->maxItems(6)
                             ->addActionLabel('Add answer option'),
 
@@ -118,42 +121,42 @@ class LessonActivityForm
                                         ? ($option['option'] ?? '')
                                         : $option;
                                     $label = is_string($label) ? trim($label) : '';
-                                    $choices[$index] = $label !== '' ? $label : 'Option '.($index + 1);
+                                    $choices[$index] = $label !== '' ? $label : 'Option ' . ($index + 1);
                                 }
 
                                 return $choices;
                             })
                             ->required($isPublishedQuiz)
-                            ->rules(fn (Get $get): array => $isPublishedQuiz($get)
-                                ? ['integer', 'min:0', 'max:'.max(0, count(is_array($get('content.options')) ? $get('content.options') : []) - 1)]
+                            ->rules(fn(Get $get): array => $isPublishedQuiz($get)
+                                ? ['integer', 'min:0', 'max:' . max(0, count(is_array($get('content.options')) ? $get('content.options') : []) - 1)]
                                 : [])
                             ->native(false)
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'quiz'),
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'quiz'),
 
                         // AI GUIDED ACTIVITY
                         Textarea::make('content.system_prompt')
                             ->label('AI System Prompt')
                             ->rows(4)
-                            ->required(fn (Get $get): bool => $isPublishedType($get, 'ai_chat'))
-                            ->minLength(fn (Get $get): ?int => $isPublishedType($get, 'ai_chat') ? 10 : null)
+                            ->required(fn(Get $get): bool => $isPublishedType($get, 'ai_chat'))
+                            ->minLength(fn(Get $get): ?int => $isPublishedType($get, 'ai_chat') ? 10 : null)
                             ->maxLength(3000)
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'ai_chat'),
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'ai_chat'),
 
                         TextInput::make('content.goal')
                             ->label('Learning Goal')
-                            ->required(fn (Get $get): bool => $isPublishedType($get, 'ai_chat'))
-                            ->minLength(fn (Get $get): ?int => $isPublishedType($get, 'ai_chat') ? 10 : null)
+                            ->required(fn(Get $get): bool => $isPublishedType($get, 'ai_chat'))
+                            ->minLength(fn(Get $get): ?int => $isPublishedType($get, 'ai_chat') ? 10 : null)
                             ->maxLength(500)
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'ai_chat'),
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'ai_chat'),
 
                         // CODING CHALLENGE
                         Textarea::make('content.challenge')
                             ->label('Coding Challenge')
                             ->rows(5)
-                            ->required(fn (Get $get): bool => $isPublishedType($get, 'coding_challenge'))
-                            ->minLength(fn (Get $get): ?int => $isPublishedType($get, 'coding_challenge') ? 10 : null)
+                            ->required(fn(Get $get): bool => $isPublishedType($get, 'coding_challenge'))
+                            ->minLength(fn(Get $get): ?int => $isPublishedType($get, 'coding_challenge') ? 10 : null)
                             ->maxLength(10000)
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'coding_challenge'),
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'coding_challenge'),
 
                         Select::make('content.difficulty')
                             ->options([
@@ -161,16 +164,16 @@ class LessonActivityForm
                                 'medium' => 'Medium',
                                 'hard' => 'Hard',
                             ])
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'coding_challenge'),
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'coding_challenge'),
 
                         // PROJECT
                         Textarea::make('content.project_description')
                             ->label('Project Instructions')
                             ->rows(6)
-                            ->required(fn (Get $get): bool => $isPublishedType($get, 'project'))
-                            ->minLength(fn (Get $get): ?int => $isPublishedType($get, 'project') ? 10 : null)
+                            ->required(fn(Get $get): bool => $isPublishedType($get, 'project'))
+                            ->minLength(fn(Get $get): ?int => $isPublishedType($get, 'project') ? 10 : null)
                             ->maxLength(10000)
-                            ->visible(fn (Get $get): bool => $get('activity_type') === 'project'),
+                            ->visible(fn(Get $get): bool => $get('activity_type') === 'project'),
                     ])
                     ->columnSpanFull(),
 
