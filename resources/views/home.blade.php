@@ -13,7 +13,7 @@ foreach (['parent.register', 'parent.signup', 'register.parent', 'register'] as 
     }
 }
 
-$price = config('learnquest.marketing.premium_price', '$4.99');
+$price = config('learnquest.marketing.premium_price', '$20.00');
 $period = config('learnquest.marketing.premium_period', 'per month');
 $email = config('learnquest.support_email', 'support@learnquest.app');
 
