@@ -17,6 +17,11 @@ $price = config('learnquest.marketing.premium_price', '$4.99');
 $period = config('learnquest.marketing.premium_period', 'per month');
 $email = config('learnquest.support_email', 'support@learnquest.app');
 
+// Public landing-page WhatsApp support contact. Use international format without '+'.
+$whatsappNumber = '254185679678';
+$whatsappMessage = 'Hello LearnQuest, I would like to know more about your learning platform.';
+$whatsappUrl = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode($whatsappMessage);
+
 $title = 'LearnQuest – Fun Learning Adventures for Kids | Games, Missions & Progress Tracking';
 $desc = 'LearnQuest turns learning into an adventure. Kids explore worlds, complete missions, earn XP and badges, while parents track real progress. Start free today.';
 
@@ -1121,6 +1126,72 @@ $schema = [
             transform: none
         }
 
+        /* Floating WhatsApp support */
+        .whatsapp-float {
+            position: fixed;
+            right: max(22px, env(safe-area-inset-right));
+            bottom: max(22px, env(safe-area-inset-bottom));
+            z-index: 100;
+            width: 62px;
+            height: 62px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #fff;
+            background: #25d366;
+            box-shadow: 0 10px 28px rgba(18, 140, 70, .35);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 14px 32px rgba(18, 140, 70, .42);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        .whatsapp-float__label {
+            position: absolute;
+            right: 74px;
+            white-space: nowrap;
+            padding: .55rem .85rem;
+            border-radius: 999px;
+            color: #fff;
+            background: #17133a;
+            font-size: .82rem;
+            font-weight: 800;
+            box-shadow: 0 6px 18px rgba(23, 19, 58, .2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(6px);
+            transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+        }
+
+        .whatsapp-float:hover .whatsapp-float__label,
+        .whatsapp-float:focus-visible .whatsapp-float__label {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        @media (max-width: 600px) {
+            .whatsapp-float {
+                right: max(16px, env(safe-area-inset-right));
+                bottom: max(16px, env(safe-area-inset-bottom));
+                width: 56px;
+                height: 56px;
+            }
+
+            .whatsapp-float__label {
+                display: none;
+            }
+        }
+
         /* Responsive */
         @media (max-width:960px) {
 
@@ -1534,6 +1605,20 @@ $schema = [
             <p class="copy">© {{ date('Y') }} LearnQuest. All rights reserved.</p>
         </div>
     </footer>
+
+    <a
+        class="whatsapp-float"
+        href="{{ $whatsappUrl }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with LearnQuest support on WhatsApp"
+        title="Chat with LearnQuest support on WhatsApp"
+    >
+        <span class="whatsapp-float__label" aria-hidden="true">Chat with us</span>
+        <svg viewBox="0 0 32 32" role="img" aria-hidden="true" focusable="false">
+            <path d="M16.02 3C8.85 3 3.02 8.82 3.02 15.99c0 2.29.6 4.53 1.74 6.5L3 29l6.67-1.75a12.94 12.94 0 0 0 6.34 1.66h.01c7.17 0 13-5.83 13-13S23.19 3 16.02 3Zm0 23.72h-.01c-1.93 0-3.82-.52-5.47-1.5l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.7 10.7 0 0 1-1.65-5.78c0-5.9 4.8-10.7 10.7-10.7 2.86 0 5.55 1.12 7.57 3.14a10.63 10.63 0 0 1 3.13 7.57c0 5.9-4.8 10.72-10.73 10.72Zm5.88-8.02c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.84 1.05-1.03 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.1 1.32 3.31c.16.22 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.2 2.02.12.62-.1 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38Z"/>
+        </svg>
+    </a>
 
     <script>
         // Mobile menu
