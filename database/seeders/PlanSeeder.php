@@ -25,16 +25,17 @@ class PlanSeeder extends Seeder
         ]);
 
         /*
-         * PLACEHOLDER PRICES in minor units (cents). Tune after launch
-         * testing. Re-running this seeder resets prices to these values.
+         * Production subscription prices in minor units.
+         * USD follows the app's existing displayed conversion: KES 100 = USD 1.
+         * Re-running this seeder updates these existing price records in place.
          */
         $prices = [
-            ['KES', 1, 49900],
-            ['KES', 3, 129900],
-            ['KES', 12, 449900],
-            ['USD', 1, 499],
-            ['USD', 3, 1299],
-            ['USD', 12, 4499],
+            ['KES', 1, 200000],   // KSh 2,000.00
+            ['KES', 3, 600000],   // KSh 6,000.00
+            ['KES', 12, 1800000], // KSh 18,000.00
+            ['USD', 1, 2000],     // $20.00
+            ['USD', 3, 6000],     // $60.00
+            ['USD', 12, 18000],   // $180.00
         ];
 
         foreach ($prices as [$currency, $months, $amount]) {

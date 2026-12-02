@@ -129,14 +129,14 @@ class IntaSendGatewayTest extends TestCase
         Http::fake(['https://api.intasend.com/api/v1/payment/status/' => Http::response([
             'invoice' => [
                 'invoice_id' => 'INV-WEBHOOK-1', 'api_ref' => $payment->reference,
-                'state' => 'COMPLETE', 'value' => '499.00', 'currency' => 'KES', 'provider_ref' => 'MPESA-WEBHOOK-1',
+                'state' => 'COMPLETE', 'value' => number_format($payment->amount_minor / 100, 2, '.', ''), 'currency' => 'KES', 'provider_ref' => 'MPESA-WEBHOOK-1',
             ],
         ])]);
 
         $response = $this->postJson(route('webhooks.intasend'), [
             'topic' => 'collection_event', 'challenge' => 'learnquest-test-challenge',
             'invoice_id' => 'INV-WEBHOOK-1', 'api_ref' => $payment->reference,
-            'state' => 'COMPLETE', 'value' => '499.00', 'currency' => 'KES',
+            'state' => 'COMPLETE', 'value' => number_format($payment->amount_minor / 100, 2, '.', ''), 'currency' => 'KES',
             'provider_ref' => 'MPESA-WEBHOOK-1', 'provider' => 'M-PESA',
         ]);
 
@@ -151,14 +151,14 @@ class IntaSendGatewayTest extends TestCase
         Http::fake(['https://api.intasend.com/api/v1/payment/status/' => Http::response([
             'invoice' => [
                 'invoice_id' => 'INV-STATUS-1', 'api_ref' => $payment->reference,
-                'state' => 'COMPLETE', 'value' => '499.00', 'currency' => 'KES', 'provider_ref' => 'MPESA-1',
+                'state' => 'COMPLETE', 'value' => number_format($payment->amount_minor / 100, 2, '.', ''), 'currency' => 'KES', 'provider_ref' => 'MPESA-1',
             ],
         ])]);
 
         $result = app(IntaSendGateway::class)->verifyPayment($payment->fresh());
 
         $this->assertSame('succeeded', $result->outcome);
-        $this->assertSame(49900, $result->amountMinor);
+        $this->assertSame((int) $payment->amount_minor, $result->amountMinor);
         $this->assertSame('MPESA-1', $result->providerTransactionId);
     }
 }

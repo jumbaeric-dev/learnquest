@@ -90,7 +90,7 @@ class BillingGatingTest extends TestCase
             ->assertOk()
             ->assertSee('Explorer')
             ->assertSee('Family Premium')
-            ->assertSee('KSh 499');
+            ->assertSee('KSh 2,000');
 
         // Authenticate the second actor in a fresh session so auth.session does not
         // invalidate the previous parent's session hash and redirect before the role check.
@@ -108,7 +108,7 @@ class BillingGatingTest extends TestCase
         Livewire::actingAs($parent)
             ->test(\App\Livewire\ParentPortal\Billing\Index::class)
             ->call('setCurrency', 'USD')
-            ->assertSee('$4.99');
+            ->assertSee('$20');
     }
 
     public function test_guests_are_sent_to_the_parent_login_from_billing(): void

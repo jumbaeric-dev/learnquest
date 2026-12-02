@@ -64,11 +64,11 @@ class PaymentReconciliationTest extends TestCase
         ], $overrides));
     }
 
-    private function statusBody(Payment $payment, string $state = 'COMPLETE', string $value = '499.00'): array
+    private function statusBody(Payment $payment, string $state = 'COMPLETE'): array
     {
         return ['invoice' => [
             'invoice_id' => 'INV-1', 'api_ref' => $payment->reference, 'state' => $state,
-            'value' => $value, 'currency' => 'KES', 'provider_ref' => 'MPESA-1',
+            'value' => number_format($payment->amount_minor / 100, 2, '.', ''), 'currency' => 'KES', 'provider_ref' => 'MPESA-1',
         ]];
     }
 
@@ -78,7 +78,7 @@ class PaymentReconciliationTest extends TestCase
         return $this->postJson(route('webhooks.intasend'), array_merge([
             'challenge' => 'learnquest-test-challenge',
             'invoice_id' => 'INV-1', 'api_ref' => $payment->reference,
-            'state' => 'COMPLETE', 'value' => '499.00', 'currency' => 'KES', 'provider' => 'M-PESA',
+            'state' => 'COMPLETE', 'value' => number_format($payment->amount_minor / 100, 2, '.', ''), 'currency' => 'KES', 'provider' => 'M-PESA',
         ], $overrides));
     }
 
