@@ -230,6 +230,24 @@ class SubjectSeeder extends Seeder
             'is_featured' => false,
             'is_seasonal' => false,
         ],
+        [
+            'name' => 'Maths and Number Sense',
+            'slug' => 'math-number-sense',
+            'description' => 'Build number sense, calculation skills, shapes, measurement, and problem solving through playful challenges.',
+            'icon' => 'calculator',
+            'theme_color' => '#D946EF',
+            'sort_order' => 13,
+            'difficulty' => 'beginner',
+            'tagline' => 'Numbers are everywhere. Let us explore them.',
+            'story_intro' => 'Join Numo on a journey through numbers, shapes, and puzzles. Count, calculate, measure, and discover the patterns hiding all around you.',
+            'hero_character' => 'Numo',
+            'banner_animation' => 'orbit',
+            'unlock_level' => 1,
+            'estimated_hours' => 12,
+            'badge_icon' => 'calculator',
+            'is_featured' => true,
+            'is_seasonal' => false,
+        ],
     ];
 
 

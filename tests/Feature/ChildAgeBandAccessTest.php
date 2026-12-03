@@ -99,6 +99,7 @@ class ChildAgeBandAccessTest extends TestCase
             'science-nature-universe',
             'healthy-practical-life',
             'leadership-citizenship-global-futures',
+            'math-number-sense',
         ];
 
         sort($expected);

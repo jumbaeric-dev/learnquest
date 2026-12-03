@@ -21,6 +21,7 @@ class ChildAgeBandService
         'science-nature-universe',
         'healthy-practical-life',
         'leadership-citizenship-global-futures',
+        'math-number-sense',
     ];
 
     public function ageGroupFor(Child $child): ?string

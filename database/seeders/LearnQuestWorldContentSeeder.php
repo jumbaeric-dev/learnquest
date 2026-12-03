@@ -18,6 +18,10 @@ class LearnQuestWorldContentSeeder extends Seeder
             AIFutureIntelligenceAges3To5Seeder::class,
             AIFutureIntelligenceWorldSeeder::class,
             AIFutureIntelligenceAges10To14Seeder::class,
+
+            MathNumberSenseAges3To5Seeder::class,
+            MathNumberSenseWorldSeeder::class,
+            MathNumberSenseAges10To14Seeder::class,
         ]);
     }
 }
