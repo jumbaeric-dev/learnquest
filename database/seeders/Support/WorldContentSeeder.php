@@ -360,7 +360,7 @@ abstract class WorldContentSeeder extends Seeder
 
                     $this->check(
                         filled($lesson['title'] ?? null) && filled($lesson['summary'] ?? null),
-                        "{$lp}: title and summary are required."
+                        "{$lp}: title and summary are required (found keys: " . implode(', ', array_keys($lesson)) . ').'
                     );
                     $this->check(
                         ! in_array($lesson['title'], $lessonTitles, true),
@@ -471,7 +471,7 @@ abstract class WorldContentSeeder extends Seeder
     private function check(bool $condition, string $message): void
     {
         if (! $condition) {
-            throw new RuntimeException("Invalid world content: {$message}");
+            throw new RuntimeException(static::class . " invalid world content: {$message}");
         }
     }
 
