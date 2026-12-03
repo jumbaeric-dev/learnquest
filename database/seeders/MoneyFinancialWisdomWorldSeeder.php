@@ -37,16 +37,16 @@ class MoneyFinancialWisdomWorldSeeder extends WorldContentSeeder
             'What Is Money?',
             'Discover why people invented money, how coins and notes show value, and how people earn it.',
             [
-                self::video(
-                    'Why Money Was Invented',
-                    "Picture a market a long time ago. Sam has a basket of eggs and wants a new hat. But the hat maker does not want eggs, she wants fish! So Sam walks to the fish seller, who wants apples, and the apple grower wants eggs. What a tangle! That is the trouble with bartering.\n\nNow picture a market with money. Sam sells the eggs for coins, then buys the hat with coins. Easy! Money works because everybody agrees it has value. That is why people invented it.",
-                    60
-                ),
                 self::lesson(
                     'Why Do We Use Money?',
                     'Find out how people traded before money and why money makes life easier.',
                     ['Money Awareness'],
                     [
+                        self::video(
+                            'Why Money Was Invented',
+                            "Picture a market a long time ago. Sam has a basket of eggs and wants a new hat. But the hat maker does not want eggs, she wants fish! So Sam walks to the fish seller, who wants apples, and the apple grower wants eggs. What a tangle! That is the trouble with bartering.\n\nNow picture a market with money. Sam sells the eggs for coins, then buys the hat with coins. Easy! Money works because everybody agrees it has value. That is why people invented it.",
+                            60
+                        ),
                         self::story(
                             'The Swapping Problem',
                             "Long ago, there were no shops with price tags. If Sam had extra eggs and needed a basket, Sam had to find a basket maker who wanted eggs. Swapping one thing for another is called bartering.\n\nBartering can be tricky. What if the basket maker does not want eggs today? What if one basket is worth more than the eggs Sam has? Sam might walk and walk and still not find a fair swap.\n\nSo people invented money. Money is something everybody agrees to accept in exchange for the things we need. Now Sam can sell the eggs to anyone, keep the money, and buy a basket from any basket maker later.\n\nMoney makes buying, selling, and sharing easier for everyone."
