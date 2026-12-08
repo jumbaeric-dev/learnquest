@@ -1,5 +1,5 @@
 <x-parent-portal.layout.app-shell active="overview">
-    <div class="space-y-8">
+    <div class="parent-portal-dashboard space-y-8">
 
         <div>
             <h1 class="text-3xl font-extrabold">

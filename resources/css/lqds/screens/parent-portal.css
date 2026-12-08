@@ -1,0 +1,286 @@
+/*
+| LearnQuest Parent Portal
+| Align the family dashboard with the public landing page: bright surfaces,
+| confident violet branding, warm neutrals and clear high-contrast text.
+*/
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body:has([data-parent-portal]) {
+  margin: 0;
+  background: #fbfaff;
+  color: #1c1840;
+  font-family: "Nunito", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-parent-portal] {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 4% 0%, rgba(138, 92, 255, .09), transparent 25rem),
+    #fbfaff;
+  color: #1c1840;
+}
+
+.parent-portal__header {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  border-color: #ebe8fb;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 4px 22px rgba(40, 30, 90, .045);
+}
+
+.parent-portal__header-inner {
+  min-width: 0;
+  min-height: 64px;
+}
+
+.parent-portal__brand-name {
+  background-image: linear-gradient(110deg, #5b3df5, #8a5cff) !important;
+  color: #5b3df5;
+}
+
+.parent-portal__eyebrow,
+.parent-portal__account-name {
+  color: #625f86;
+}
+
+.parent-portal__nav-link {
+  color: #514b75;
+}
+
+.parent-portal__nav-link[aria-current="page"] {
+  color: #fff !important;
+  background: linear-gradient(110deg, #5b3df5, #8a5cff) !important;
+  box-shadow: 0 5px 14px rgba(91, 61, 245, .2);
+}
+
+.parent-portal__nav-link:not([aria-current="page"]):hover {
+  color: #4b32d5 !important;
+  background: #f1edff !important;
+}
+
+.parent-portal__mobile-nav {
+  border-color: #ebe8fb;
+  background: #fff;
+  box-shadow: 0 12px 24px rgba(40, 30, 90, .08);
+}
+
+.parent-portal__mobile-nav a {
+  color: #514b75;
+  background: #f7f5ff;
+}
+
+.parent-portal__mobile-nav a[aria-current="page"] {
+  color: #fff !important;
+  background: linear-gradient(110deg, #5b3df5, #8a5cff) !important;
+}
+
+.parent-portal__main {
+  min-width: 0;
+  max-width: 1152px;
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+}
+
+.parent-portal-dashboard {
+  min-width: 0;
+  color: #1c1840;
+  font-family: "Nunito", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.parent-portal-dashboard h1,
+.parent-portal-dashboard h2,
+.parent-portal-dashboard h3,
+.parent-portal-dashboard h4 {
+  color: #211b49;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  letter-spacing: -.025em;
+}
+
+.parent-portal-dashboard > div:first-child p {
+  color: #625f86 !important;
+}
+
+.parent-portal-dashboard .lq-stat-chip {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  border: 1px solid #e9e5fa;
+  border-radius: 18px;
+  padding: .8rem .9rem;
+  background: #fff;
+  color: #29234f;
+  box-shadow: 0 5px 18px rgba(42, 32, 90, .055);
+}
+
+.parent-portal-dashboard .lq-stat-chip--primary {
+  border-color: #e2dcff;
+  background: #f1edff;
+  color: #4932c7;
+}
+
+.parent-portal-dashboard .lq-stat-chip--success {
+  border-color: #c9f1e4;
+  background: #eafbf4;
+  color: #087b5b;
+}
+
+.parent-portal-dashboard .lq-stat-chip--reward {
+  border-color: #f7e5ae;
+  background: #fff7dc;
+  color: #80520a;
+}
+
+.parent-portal-dashboard .lq-stat-chip__value {
+  font-size: 1.05rem;
+  line-height: 1.15;
+  color: inherit;
+}
+
+.parent-portal-dashboard .lq-stat-chip__label {
+  color: inherit;
+  font-size: .78rem;
+  line-height: 1.25;
+  opacity: .88;
+}
+
+.parent-portal-dashboard .lq-card {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e9e5fa;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 10px 28px rgba(42, 32, 90, .07);
+  color: #29234f;
+  backdrop-filter: none;
+}
+
+.parent-portal-dashboard .lq-card p,
+.parent-portal-dashboard .lq-card h4,
+.parent-portal-dashboard .lq-card span {
+  overflow-wrap: anywhere;
+}
+
+.parent-portal-dashboard .lq-card .text-slate-400,
+.parent-portal-dashboard .lq-card .text-slate-500 {
+  color: #625f86 !important;
+}
+
+.parent-portal-dashboard .lq-card .text-slate-600 {
+  color: #514b75 !important;
+}
+
+.parent-portal-dashboard .lq-progress-bar,
+.parent-portal-dashboard .lq-progress-bar > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  [data-parent-portal] {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .parent-portal__header-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .parent-portal__main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .parent-portal-dashboard {
+    width: 100%;
+  }
+
+  .parent-portal-dashboard > .grid,
+  .parent-portal-dashboard .grid {
+    min-width: 0;
+  }
+
+  .parent-portal-dashboard .lq-card {
+    padding: 1rem;
+  }
+
+  .parent-portal-dashboard .lq-stat-chip {
+    gap: .55rem;
+    padding: .7rem .65rem;
+  }
+
+  .parent-portal-dashboard .lq-stat-chip__icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1.05rem;
+  }
+
+  .parent-portal-dashboard .lq-stat-chip__label {
+    font-size: .72rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .parent-portal-dashboard .lq-stat-chip {
+    min-height: 82px;
+    padding: .95rem 1rem;
+  }
+}
+
+
+/* Full-viewport containment: never use 100vw inside the parent portal. */
+html:has([data-parent-portal]),
+body:has([data-parent-portal]) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  margin: 0;
+  overflow-x: clip;
+}
+
+body:has([data-parent-portal]) * ,
+body:has([data-parent-portal]) *::before,
+body:has([data-parent-portal]) *::after {
+  box-sizing: border-box;
+}
+
+[data-parent-portal] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: 0;
+  overflow-x: clip;
+}
+
+[data-parent-portal] > header,
+[data-parent-portal] > main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.parent-portal__main,
+.parent-portal-dashboard,
+.parent-portal-dashboard > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  [data-parent-portal] { width: 100%; max-width: 100%; }
+  .parent-portal__header-inner,
+  .parent-portal__main { width: 100%; max-width: 100%; }
+}

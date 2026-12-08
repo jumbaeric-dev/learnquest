@@ -3,23 +3,24 @@
 ])
 
 <div
-    class="min-h-screen overflow-x-hidden bg-slate-900 text-white"
+    data-parent-portal
+    class="parent-portal min-h-screen w-full max-w-full overflow-x-clip"
     x-data="{ mobileMenuOpen: false }"
     @keydown.escape.window="mobileMenuOpen = false"
 >
-    <header class="border-b border-white/10 bg-slate-900/90 backdrop-blur">
-        <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3">
+    <header class="parent-portal__header border-b border-white/10 backdrop-blur">
+        <div class="parent-portal__header-inner mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3">
 
             <a
                 href="{{ route('parent.dashboard') }}"
                 class="flex shrink-0 items-center gap-2 font-extrabold">
                 <span class="text-2xl">🚀</span>
 
-                <span class="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+                <span class="parent-portal__brand-name bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
                     LearnQuest
                 </span>
 
-                <span class="hidden text-xs font-semibold uppercase tracking-wider text-slate-400 sm:inline">
+                <span class="parent-portal__eyebrow hidden text-xs font-semibold uppercase tracking-wider sm:inline">
                     {{ __('localization.parent') }}
                 </span>
             </a>
@@ -62,7 +63,7 @@
             <div class="flex shrink-0 items-center gap-2 sm:gap-3">
                 <x-localization.language-switcher />
 
-                <span class="hidden text-sm text-slate-300 lg:inline">
+                <span class="parent-portal__account-name hidden text-sm lg:inline">
                     {{ auth()->user()->name }}
                 </span>
 
@@ -117,7 +118,7 @@
             x-transition:leave="transition ease-in duration-100"
             x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 -translate-y-1"
-            class="border-t border-white/10 bg-slate-950/95 px-4 py-3 md:hidden"
+            class="parent-portal__mobile-nav border-t px-4 py-3 md:hidden"
             aria-label="{{ __('localization.parent_navigation') }}"
         >
             <div class="grid grid-cols-2 gap-2">
@@ -182,7 +183,7 @@
     </header>
     <x-parent-portal.subscription-banner :hide="$active === 'billing'" />
     <x-parent-portal.verify-email-banner />
-    <main class="mx-auto w-full max-w-6xl px-4 py-5 sm:py-8">
+    <main class="parent-portal__main mx-auto w-full max-w-6xl px-4 py-5 sm:py-8">
         {{ $slot }}
     </main>
 </div>
