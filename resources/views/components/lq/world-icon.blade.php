@@ -23,6 +23,7 @@
         'heroicon-o-cpu-chip',
         'heroicon-o-device-phone-mobile',
         'heroicon-o-fire',
+        'heroicon-o-flag',
         'heroicon-o-globe-alt',
         'heroicon-o-heart',
         'heroicon-o-light-bulb',

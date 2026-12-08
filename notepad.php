@@ -1,14 +1,1 @@
-<?php
-
-$payments = App\Models\Payment::where('provider', 'intasend')->latest('id')->take(10)->get();
-
-$payments->map(fn ($p) => [
-    'id' => $p->id,
-    'reference' => $p->reference,
-    'status' => $p->status,
-    'amount' => $p->amount_minor / 100,
-    'currency' => $p->currency,
-    'invoice' => data_get($p->metadata, 'intasend_invoice_id'),
-    'checkout_url' => filled(data_get($p->metadata, 'intasend_checkout_url')),
-    'initiation_started' => data_get($p->metadata, 'intasend_checkout_initiation_started_at'),
-])->all();
+php artisan tinker --execute="dump(['default_provider' => config('learnquest.gateways.default_provider'),'paystack_enabled' => config('learnquest.gateways.providers.paystack.enabled'),'paystack_key_mode' => str_starts_with((string) config('learnquest.gateways.providers.paystack.secret_key'), 'sk_test_') ? 'test' : (str_starts_with((string) config('learnquest.gateways.providers.paystack.secret_key'), 'sk_live_') ? 'live' : 'missing/invalid'),'webhook_secret_configured' => filled(config('learnquest.gateways.providers.paystack.webhook_secret')),'intasend_enabled' => config('learnquest.gateways.providers.intasend.enabled'),'paypal_enabled' => config('learnquest.gateways.providers.paypal.enabled'),]);"

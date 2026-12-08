@@ -295,4 +295,25 @@ class ParentDashboardTest extends TestCase
 
         $this->assertTrue($teacher->can("view", $child));
     }
+
+    public function test_child_detail_page_renders_mobile_navigation_tabs_and_badge_icons_cleanly(): void
+    {
+        config(['learnquest.billing.enforced' => false]);
+        $parent = $this->makeParent();
+        $child = $this->makeChild($parent, ["first_name" => "Yuri"]);
+
+        $badge = Badge::factory()->create([
+            'name' => 'First Lesson',
+            'icon' => 'heroicon-o-academic-cap',
+        ]);
+        $child->badges()->attach($badge->id, ['earned_at' => now()]);
+
+        $this->actingAs($parent)
+            ->get(route("parent.children.show", $child->id))
+            ->assertOk()
+            ->assertSee('id="parent-mobile-nav"', false)
+            ->assertSee('role="tablist"', false)
+            ->assertSee('First Lesson')
+            ->assertDontSee('heroicon-o-academic-cap');
+    }
 }
