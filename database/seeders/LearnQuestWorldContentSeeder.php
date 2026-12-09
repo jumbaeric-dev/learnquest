@@ -22,6 +22,10 @@ class LearnQuestWorldContentSeeder extends Seeder
             MathNumberSenseAges3To5Seeder::class,
             MathNumberSenseWorldSeeder::class,
             MathNumberSenseAges10To14Seeder::class,
+
+            SelfDiscoveryFeelingsAges3To5Seeder::class,
+            SelfDiscoveryFeelingsWorldSeeder::class,
+            SelfDiscoveryFeelingsAges10To14Seeder::class,
         ]);
     }
 }
