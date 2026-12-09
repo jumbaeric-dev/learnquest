@@ -25,10 +25,10 @@
                 </span>
             </a>
 
-            <nav class="hidden items-center gap-1 md:flex" aria-label="{{ __('localization.parent_navigation') }}">
+            <nav class="parent-portal__desktop-nav hidden items-center gap-1 md:flex" aria-label="{{ __('localization.parent_navigation') }}">
                 <a
                     href="{{ route('parent.dashboard') }}"
-                    @class([ 'rounded-xl px-3 py-2 text-sm font-semibold transition' , 'bg-white/15 text-white'=> $active === 'overview',
+                    @class([ 'parent-portal__nav-link relative z-10 rounded-xl px-3 py-2 text-sm font-semibold transition' , 'bg-white/15 text-white'=> $active === 'overview',
                     'text-slate-300 hover:bg-white/5 hover:text-white' => $active !== 'overview',
                     ])
                     @if($active === 'overview') aria-current="page" @endif
@@ -37,14 +37,14 @@
                 </a>
                 <a
                     href="{{ route('parent.children.index') }}"
-                    @class([ 'rounded-xl px-3 py-2 text-sm font-semibold transition' , 'bg-white/15 text-white'=> $active === 'children', 'text-slate-300 hover:bg-white/5 hover:text-white' => $active !== 'children' ])
+                    @class([ 'parent-portal__nav-link relative z-10 rounded-xl px-3 py-2 text-sm font-semibold transition' , 'bg-white/15 text-white'=> $active === 'children', 'text-slate-300 hover:bg-white/5 hover:text-white' => $active !== 'children' ])
                     @if($active === 'children') aria-current="page" @endif
                     >
                     {{ __('localization.children') }}
                 </a>
                 <a
                     href="{{ route('parent.account') }}"
-                    @class([ 'rounded-xl px-3 py-2 text-sm font-semibold transition' , 'bg-white/15 text-white'=> $active === 'account',
+                    @class([ 'parent-portal__nav-link relative z-10 rounded-xl px-3 py-2 text-sm font-semibold transition' , 'bg-white/15 text-white'=> $active === 'account',
                     'text-slate-300 hover:bg-white/5 hover:text-white' => $active !== 'account',
                     ])
                     @if($active === 'account') aria-current="page" @endif
@@ -53,7 +53,7 @@
                 </a>
                 <a
                     href="{{ route('parent.billing') }}"
-                    @class([ 'rounded-xl px-3 py-2 text-sm font-semibold transition' , 'bg-white/15 text-white'=> $active === 'billing', 'text-slate-300 hover:bg-white/5 hover:text-white' => $active !== 'billing' ])
+                    @class([ 'parent-portal__nav-link relative z-10 rounded-xl px-3 py-2 text-sm font-semibold transition' , 'bg-white/15 text-white'=> $active === 'billing', 'text-slate-300 hover:bg-white/5 hover:text-white' => $active !== 'billing' ])
                     @if($active === 'billing') aria-current="page" @endif
                     >
                     {{ __('localization.billing') }}

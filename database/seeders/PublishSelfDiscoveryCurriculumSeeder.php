@@ -22,8 +22,8 @@ class PublishSelfDiscoveryCurriculumSeeder extends Seeder
         $courses = Course::query()
             ->whereHas(
                 'subject',
-                fn($query) => $query->where('slug', 'self-discovery')
-            )->where('title', 'like', 'Getting to Know Myself%')
+                fn ($query) => $query->where('slug', 'self-discovery')
+            )
             ->with([
                 'subject',
                 'modules.lessons.activities.skills',
@@ -62,7 +62,7 @@ class PublishSelfDiscoveryCurriculumSeeder extends Seeder
             }
 
             $lessons = $course->modules->flatMap(
-                fn($module) => $module->lessons
+                fn ($module) => $module->lessons
             );
 
             if ($lessons->count() !== 4) {
@@ -91,7 +91,7 @@ class PublishSelfDiscoveryCurriculumSeeder extends Seeder
 
                 foreach ($activities as $activity) {
                     if (! $activity->skills->contains(
-                        fn($skill) => (bool) $skill->is_active
+                        fn ($skill) => (bool) $skill->is_active
                     )) {
                         throw new RuntimeException(
                             "Self-Discovery publication stopped: {$activity->title} has no active skill mapping."

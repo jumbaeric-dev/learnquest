@@ -284,3 +284,87 @@ body:has([data-parent-portal]) *::after {
   .parent-portal__header-inner,
   .parent-portal__main { width: 100%; max-width: 100%; }
 }
+
+
+/* Shared LearnQuest portal visual language + reliable desktop navigation. */
+.parent-portal__desktop-nav {
+  position: relative;
+  z-index: 30;
+  isolation: isolate;
+  pointer-events: auto;
+}
+.parent-portal__desktop-nav a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  color: #514b75 !important;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.parent-portal__desktop-nav a[aria-current="page"] {
+  color: #fff !important;
+  background: linear-gradient(110deg, #5b3df5, #8a5cff) !important;
+  box-shadow: 0 5px 14px rgba(91, 61, 245, .20);
+}
+.parent-portal__desktop-nav a:not([aria-current="page"]):hover,
+.parent-portal__desktop-nav a:focus-visible {
+  color: #4932c7 !important;
+  background: #f1edff !important;
+  outline: none;
+}
+.parent-portal__desktop-nav a:focus-visible {
+  box-shadow: 0 0 0 3px rgba(91, 61, 245, .22);
+}
+.parent-portal__header-inner { position: relative; z-index: 25; }
+.parent-portal__header { isolation: isolate; }
+
+/* Child portal: keep its playful universe, but bring typography and surfaces
+   into the same crisp, high-contrast LearnQuest family as the parent portal. */
+.lq-universe-shell {
+  color: #211b49;
+  background-color: #fbfaff;
+  font-family: "Nunito", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+.lq-universe-shell .lq-main { min-width: 0; color: #211b49; }
+.lq-universe-shell .lq-page { min-width: 0; }
+.lq-universe-shell .lq-sidebar {
+  border-color: #ebe8fb;
+  background: rgba(255,255,255,.96);
+  box-shadow: 8px 0 28px rgba(42,32,90,.045);
+}
+.lq-universe-shell .lq-brand-name,
+.lq-universe-shell .lq-mobile-brand { color: #5b3df5; }
+.lq-universe-shell .lq-nav-link { color: #514b75; }
+.lq-universe-shell .lq-nav-link:hover {
+  color: #4932c7; background: #f1edff;
+}
+.lq-universe-shell .lq-nav-link.is-active {
+  color: #fff; background: linear-gradient(110deg,#5b3df5,#8a5cff);
+  box-shadow: 0 5px 14px rgba(91,61,245,.18);
+}
+.lq-universe-shell .lq-topbar {
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid #ebe8fb;
+  backdrop-filter: blur(16px);
+}
+.lq-universe-shell .lq-profile-menu {
+  color: #211b49; border: 1px solid #e9e5fa;
+  background: #fff; box-shadow: 0 16px 42px rgba(42,32,90,.14);
+}
+.lq-universe-shell :where(h1,h2,h3,h4) {
+  color: #211b49; font-family: "Baloo 2", "Nunito", sans-serif;
+}
+.lq-universe-shell :where(p,.lq-card-meta,.lq-profile-level) {
+  color: #625f86;
+}
+.lq-universe-shell :where(a,button):focus-visible {
+  outline: 3px solid rgba(91,61,245,.32); outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  .parent-portal__desktop-nav { display: none !important; }
+  .lq-universe-shell .lq-sidebar { box-shadow: 18px 0 40px rgba(42,32,90,.16); }
+}
