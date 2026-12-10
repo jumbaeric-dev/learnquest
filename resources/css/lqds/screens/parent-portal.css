@@ -413,3 +413,45 @@ body:has([data-parent-portal]) *::after {
  .parent-weekly-report { padding:1rem; }
  .parent-weekly-chart { height:125px; }
 }
+
+
+/* Accessible, high-contrast mobile menu control on the light parent header. */
+.parent-portal__menu-toggle {
+  position: relative;
+  z-index: 35;
+  border-color: #ded7ff !important;
+  background: #f4f0ff !important;
+  color: #5137d5 !important;
+  box-shadow: 0 2px 8px rgba(66, 48, 145, .08);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.parent-portal__menu-toggle:hover {
+  border-color: #b9aaff !important;
+  background: #ebe5ff !important;
+  color: #3922b7 !important;
+}
+.parent-portal__menu-toggle:active {
+  background: #e2d9ff !important;
+  transform: scale(.97);
+}
+.parent-portal__menu-toggle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+}
+.parent-portal__mobile-nav {
+  position: relative;
+  z-index: 34;
+  width: 100%;
+}
+.parent-portal__mobile-nav a {
+  min-height: 46px;
+  font-weight: 800;
+  text-align: left;
+}
+.parent-portal__mobile-nav a:focus-visible {
+  outline: 3px solid rgba(91, 61, 245, .35);
+  outline-offset: 2px;
+}

@@ -73,7 +73,7 @@
 
                 <button
                     type="button"
-                    class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-100 transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-400 md:hidden"
+                    class="parent-portal__menu-toggle inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 md:hidden"
                     aria-label="{{ __('localization.toggle_navigation') }}"
                     aria-controls="parent-mobile-nav"
                     :aria-expanded="mobileMenuOpen.toString()"
@@ -120,6 +120,7 @@
             x-transition:leave-end="opacity-0 -translate-y-1"
             class="parent-portal__mobile-nav border-t px-4 py-3 md:hidden"
             aria-label="{{ __('localization.parent_navigation') }}"
+            :inert="!mobileMenuOpen"
         >
             <div class="grid grid-cols-2 gap-2">
                 <a
