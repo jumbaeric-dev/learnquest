@@ -1,28 +1,30 @@
-# LearnQuest Active Navigation Patch
+# LearnQuest Family Dashboard — Phase 2
 
-## Problem
-After mobile navigation was added, the shared app shell defaulted to `active="dashboard"`. Pages without an explicit active prop therefore highlighted My Universe instead of the current section. The issue affected desktop and mobile because both use the same sidebar component.
+This package continues from `LearnQuest-parent-child-visual-refresh-phase1.zip`.
 
-## Files
-- `resources/views/components/child/layout/app-shell.blade.php`
-- `resources/views/components/child/layout/sidebar.blade.php`
-- `resources/views/livewire/child/explore/components/learning-worlds.blade.php`
-- `tests/Feature/ChildActiveNavigationTest.php`
+## Included
 
-## Behavior
-- `child` / `child.dashboard`: highlights My Universe.
-- `child.explore`: highlights Explorer.
-- `child.explore?section=worlds` and `child.world`: highlights Worlds.
-- `child.missions`, `child.mission`, `learn.course`, `learn.lesson`, `learn.activity`: highlights Courses.
-- Profile and settings don't highlight an unrelated sidebar item.
-- Explicit `active="..."` props supplied by a page take precedence.
-- Worlds sidebar link scrolls to the Learning Worlds section and highlights Worlds; this works on desktop and mobile because they share the same sidebar.
+- Parent dashboard redesigned into a family learning overview with a welcome hero, weekly summary metrics, seven-day activity chart, and clearer child progress cards.
+- `ParentDashboardService` now returns a timezone-aware seven-day `daily_activity` series, including zero-activity days.
+- Child portal receives shared LQDS visual polish for card surfaces, text hierarchy, progress controls, navigation focus states, and mobile spacing while retaining its existing child-facing theme and components.
+- Added a feature test for the seven-day activity series.
+- Updated production CSS bundle and Vite manifest to serve the new stylesheet.
 
-## Apply
-Back up or commit current changes. Merge these files into the Laravel project, preserving any unrelated local edits. Then run:
+## Files changed
 
-```bash
-php artisan view:clear
-php artisan test --filter=ChildActiveNavigationTest
-php artisan test
-```
+- `app/Services/ParentPortal/ParentDashboardService.php`
+- `resources/views/livewire/parent-portal/dashboard/index.blade.php`
+- `resources/css/lqds/screens/parent-portal.css`
+- `resources/css/lqds/screens/dashboard.css`
+- `tests/Feature/ParentDashboardTest.php`
+- `public/build/assets/app-learnquest-family-dashboard-v2.css`
+- `public/build/manifest.json`
+
+## Verification
+
+- PHP syntax checks passed for the service and feature test.
+- ZIP integrity checked after packaging.
+- Vite manifest points to the new compiled CSS asset.
+- Full Laravel feature tests and browser rendering were not run because this archive does not include `vendor/` or `node_modules/`.
+
+After deployment, run `php artisan optimize:clear` and hard-refresh the browser. No database migration is required.

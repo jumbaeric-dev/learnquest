@@ -128,6 +128,24 @@ class ParentDashboardTest extends TestCase
         $this->assertSame("Today", $summary["last_active_label"]);
     }
 
+    public function test_overview_includes_a_complete_seven_day_family_activity_series(): void
+    {
+        $parent = $this->makeParent();
+        $child = $this->makeChild($parent);
+
+        $this->completeActivity($child, now(), 25);
+        $this->completeActivity($child, now()->subDays(2), 10);
+
+        $daily = app(ParentDashboardService::class)->overview($parent)['daily_activity'];
+
+        $this->assertCount(7, $daily);
+        $this->assertSame(now()->subDays(6)->toDateString(), $daily[0]['date']);
+        $this->assertSame(now()->toDateString(), $daily[6]['date']);
+        $this->assertSame(1, $daily[4]['activities']);
+        $this->assertSame(1, $daily[6]['activities']);
+        $this->assertSame(0, $daily[5]['activities']);
+    }
+
     public function test_family_summary_aggregates_weekly_xp_lessons_badges_and_distinct_active_days(): void
     {
         $parent = $this->makeParent();

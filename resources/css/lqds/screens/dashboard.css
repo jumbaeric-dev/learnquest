@@ -1521,3 +1521,19 @@
     animation: none;
   }
 }
+
+/* Shared child portal polish — keep the playful world theme, improve readability. */
+.lq-universe .lq-page { color:var(--lq-text-primary); }
+.lq-universe .lq-card { border:1px solid color-mix(in srgb,var(--lq-theme-primary) 13%,#fff); border-radius:22px; box-shadow:0 9px 26px rgba(35,42,92,.075); }
+.lq-universe .lq-card h1,.lq-universe .lq-card h2,.lq-universe .lq-card h3,.lq-universe .lq-card h4 { color:var(--lq-text-primary); letter-spacing:-.02em; }
+.lq-universe .lq-card p { color:var(--lq-text-secondary); }
+.lq-universe .lq-nav-link { min-height:46px; }
+.lq-universe .lq-nav-link:focus-visible,.lq-universe button:focus-visible,.lq-universe a:focus-visible { outline:3px solid color-mix(in srgb,var(--lq-theme-primary) 65%,white); outline-offset:3px; }
+.lq-universe .lq-stat-chip { border-radius:17px; box-shadow:0 5px 16px rgba(35,42,92,.055); }
+.lq-universe .lq-progress-track,.lq-universe .lq-progress-bar { border-radius:999px; }
+.lq-universe .lq-section-title { color:var(--lq-text-primary); }
+@media(max-width:639px) {
+ .lq-universe .lq-page { padding-left:1rem; padding-right:1rem; }
+ .lq-universe .lq-card { border-radius:19px; }
+ .lq-universe .lq-topbar { gap:.5rem; }
+}

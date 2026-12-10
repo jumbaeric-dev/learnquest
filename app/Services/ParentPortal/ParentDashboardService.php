@@ -150,8 +150,9 @@ class ParentDashboardService
       ->values()
       ->all();
 
-    $familyActiveDays = $activity
-      ->flatten(1)
+    $familyRows = $activity->flatten(1);
+
+    $familyActiveDays = $familyRows
       ->map(fn($row) => $row->completed_at
         ->copy()
         ->setTimezone($tz)
@@ -159,7 +160,26 @@ class ParentDashboardService
       ->unique()
       ->count();
 
-    return $this->payload($summaries, $familyActiveDays);
+    // Complete seven-day series, including zero-activity days, in dashboard timezone.
+    $dailyCounts = $familyRows
+      ->groupBy(fn($row) => $row->completed_at->copy()->setTimezone($tz)->toDateString())
+      ->map(fn($rows) => $rows->count());
+
+    $dailyActivity = collect(range(self::WINDOW_DAYS - 1, 0))
+      ->map(function ($daysAgo) use ($now, $dailyCounts) {
+        $day = $now->copy()->subDays($daysAgo);
+        $date = $day->toDateString();
+
+        return [
+          "date" => $date,
+          "label" => $day->format("D"),
+          "activities" => (int) $dailyCounts->get($date, 0),
+        ];
+      })
+      ->values()
+      ->all();
+
+    return $this->payload($summaries, $familyActiveDays, $dailyActivity);
   }
 
   /**
@@ -288,12 +308,13 @@ class ParentDashboardService
     ];
   }
 
-  protected function payload(array $children, int $familyActiveDays = 0): array
+  protected function payload(array $children, int $familyActiveDays = 0, array $dailyActivity = []): array
   {
     $collection = collect($children);
 
     return [
       "window_days" => self::WINDOW_DAYS,
+      "daily_activity" => $dailyActivity,
       "family" => [
         "children" => $collection->count(),
         "active_children" => $collection
