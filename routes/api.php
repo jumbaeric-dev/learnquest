@@ -1,11 +1,75 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\Child\HomeController;
+use App\Http\Controllers\Api\V1\Child\LearningController;
+use App\Http\Controllers\Api\V1\Child\NovaController;
+use App\Http\Controllers\Api\V1\Child\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+/*
+|--------------------------------------------------------------------------
+| Mobile API v1
+|--------------------------------------------------------------------------
+|
+| Bearer-token (Sanctum) JSON API for the Android and iOS apps.
+| Child tokens carry the "child" ability, parent tokens "parent".
+| A parent token acts on a child only through the X-Child-Id header, in
+| preview mode: nothing is saved to the child's progress.
+|
+*/
+Route::prefix('v1')->name('api.v1.')->middleware('api.locale')->group(function () {
+    Route::post('/auth/child/login', [AuthController::class, 'childLogin'])
+        ->middleware('throttle:20,1')
+        ->name('auth.child.login');
+
+    Route::post('/auth/parent/login', [AuthController::class, 'parentLogin'])
+        ->middleware('throttle:20,1')
+        ->name('auth.parent.login');
+
+    Route::middleware(['auth:sanctum', 'throttle:120,1'])->group(function () {
+        Route::get('/me', [AuthController::class, 'me'])->name('me');
+        Route::post('/auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
+
+        Route::prefix('child')
+            ->name('child.')
+            ->middleware(['ability:child,parent', 'api.child'])
+            ->group(function () {
+                Route::get('/home', [HomeController::class, 'dashboard'])->name('home');
+                Route::get('/journey', [HomeController::class, 'journey'])->name('journey');
+                Route::get('/worlds', [HomeController::class, 'worlds'])->name('worlds');
+                Route::get('/worlds/{subject:slug}', [HomeController::class, 'world'])->name('world');
+                Route::get('/courses', [HomeController::class, 'courses'])->name('courses');
+
+                Route::get('/daily-challenges', [HomeController::class, 'dailyChallenges'])
+                    ->name('challenges');
+                Route::post('/daily-challenges/{key}/claim', [HomeController::class, 'claimDailyChallenge'])
+                    ->name('challenges.claim');
+
+                Route::get('/courses/{course}', [LearningController::class, 'course'])
+                    ->whereNumber('course')->name('course');
+                Route::get('/lessons/{lesson}', [LearningController::class, 'lesson'])
+                    ->whereNumber('lesson')->name('lesson');
+                Route::get('/activities/{activity}', [LearningController::class, 'activity'])
+                    ->whereNumber('activity')->name('activity');
+                Route::post('/activities/{activity}/submit', [LearningController::class, 'submit'])
+                    ->whereNumber('activity')->middleware('throttle:60,1')->name('activity.submit');
+                Route::post('/activities/{activity}/complete', [LearningController::class, 'complete'])
+                    ->whereNumber('activity')->middleware('throttle:60,1')->name('activity.complete');
+                    
+                Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
+
+                Route::get('/nova/messages', [NovaController::class, 'messages'])->name('nova.messages');
+                Route::post('/nova/messages', [NovaController::class, 'send'])
+                    ->middleware('throttle:20,1')->name('nova.send');
+            });
+    });
+});
 
 // IntaSend server-to-server webhook. Authentication uses the configured challenge plus API status verification.
 Route::post('/webhooks/intasend', \App\Http\Controllers\Webhooks\IntaSendWebhookController::class)

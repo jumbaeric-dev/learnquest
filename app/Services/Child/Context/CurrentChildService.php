@@ -21,7 +21,8 @@ class CurrentChildService
         }
 
         if ($user instanceof User && $user->isParent()) {
-            $childId = session('active_child_id');
+            $childId = request()->attributes->get('api_child_id')
+                ?? session('active_child_id');
 
             if (!$childId) {
                 return null;
