@@ -1,4 +1,3 @@
-
 @props([
 'theme' => 'sky',
 'explorer' => [],
@@ -6,23 +5,23 @@
 ])
 
 @php
-    // Resolve the active sidebar item from the route unless the page explicitly
-    // passes an active key. Desktop and mobile both use this shared sidebar.
-    $active = $active ?? match (true) {
-        request()->routeIs('child', 'child.dashboard') => 'dashboard',
-        request()->routeIs('child.explore')
-            && request()->query('section') === 'worlds' => 'worlds',
-        request()->routeIs('child.explore') => 'explore',
-        request()->routeIs('child.world') => 'worlds',
-        request()->routeIs(
-            'child.missions',
-            'child.mission',
-            'learn.course',
-            'learn.lesson',
-            'learn.activity'
-        ) => 'courses',
-        default => null,
-    };
+// Resolve the active sidebar item from the route unless the page explicitly
+// passes an active key. Desktop and mobile both use this shared sidebar.
+$active = $active ?? match (true) {
+request()->routeIs('child', 'child.dashboard') => 'dashboard',
+request()->routeIs('child.explore')
+&& request()->query('section') === 'worlds' => 'worlds',
+request()->routeIs('child.explore') => 'explore',
+request()->routeIs('child.world') => 'worlds',
+request()->routeIs(
+'child.missions',
+'child.mission',
+'learn.course',
+'learn.lesson',
+'learn.activity'
+) => 'courses',
+default => null,
+};
 @endphp
 
 <div
@@ -87,20 +86,20 @@
         x-transition.opacity.duration.150ms
         class="lq-mobile-nav-backdrop"
         aria-label="{{ __('localization.close_navigation') }}"
-        @click="mobileMenuOpen = false">
+        @click="closeMobileMenu()">
     </button>
 
     <x-child.layout.sidebar
         :active="$active" />
 
     @if (auth()->check() && auth()->user()->isParent())
-        <div class="relative z-[110] flex items-center justify-between gap-3 bg-cyan-950 px-4 py-2 text-sm text-white">
-            <span>{{ __('localization.parent_preview', ['name' => app(\App\Services\Child\Context\CurrentChildService::class)->current()?->full_name]) }}</span>
-            <form method="POST" action="{{ route('parent.return') }}">
-                @csrf
-                <button type="submit" class="rounded-lg bg-white/10 px-3 py-1.5 font-semibold hover:bg-white/20">{{ __('localization.return_parent_dashboard') }}</button>
-            </form>
-        </div>
+    <div class="relative z-[110] flex items-center justify-between gap-3 bg-cyan-950 px-4 py-2 text-sm text-white">
+        <span>{{ __('localization.parent_preview', ['name' => app(\App\Services\Child\Context\CurrentChildService::class)->current()?->full_name]) }}</span>
+        <form method="POST" action="{{ route('parent.return') }}">
+            @csrf
+            <button type="submit" class="rounded-lg bg-white/10 px-3 py-1.5 font-semibold hover:bg-white/20">{{ __('localization.return_parent_dashboard') }}</button>
+        </form>
+    </div>
     @endif
 
     <main class="lq-main">
