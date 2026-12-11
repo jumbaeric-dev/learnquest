@@ -1,0 +1,111 @@
+/* LearnQuest child dashboard composition and responsive polish. */
+.child-dashboard {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  width: 100%;
+  min-width: 0;
+  color: var(--lq-text-primary, #242044);
+}
+
+.child-dashboard > * { min-width: 0; }
+.child-dashboard__welcome,
+.child-dashboard__worlds,
+.child-dashboard__recommendations { grid-column: 1 / -1; }
+.child-dashboard__nova { grid-column: span 5; }
+.child-dashboard__mission { grid-column: span 7; }
+.child-dashboard__continue { grid-column: span 7; }
+.child-dashboard__skills { grid-column: span 5; }
+.child-dashboard__achievements { grid-column: span 6; }
+.child-dashboard__challenge { grid-column: span 6; }
+.child-dashboard__community { grid-column: 1 / -1; }
+
+.child-dashboard :is(.child-dashboard__nova, .child-dashboard__mission,
+  .child-dashboard__continue, .child-dashboard__skills,
+  .child-dashboard__achievements, .child-dashboard__challenge,
+  .child-dashboard__community) > * {
+  height: 100%;
+  min-width: 0;
+}
+
+.child-dashboard :is(h2, h3) {
+  color: #242044;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.child-dashboard :is(p, .text-slate-500, .text-slate-600) {
+  color: #55536b;
+}
+.child-dashboard a,
+.child-dashboard button { -webkit-tap-highlight-color: transparent; }
+.child-dashboard a:focus-visible,
+.child-dashboard button:focus-visible {
+  outline: 3px solid #8b5cf6;
+  outline-offset: 3px;
+}
+.child-dashboard__worlds .grid,
+.child-dashboard__recommendations .grid { min-width: 0; }
+.child-dashboard__worlds a,
+.child-dashboard__recommendations > * > div > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.child-dashboard__worlds a {
+  border-color: #e6e1f5;
+  background: #fff;
+  box-shadow: 0 5px 18px rgb(48 35 91 / 5%);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.child-dashboard__worlds a:hover {
+  transform: translateY(-3px);
+  border-color: #c4b5fd;
+  box-shadow: 0 12px 26px rgb(48 35 91 / 10%);
+}
+.child-dashboard__achievements :is(.bg-white\/60, .bg-white\/70),
+.child-dashboard__community :is(.bg-white\/60, .bg-white\/70) {
+  background: #f7f5ff;
+}
+
+@media (max-width: 900px) {
+  .child-dashboard { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .child-dashboard__nova,
+  .child-dashboard__mission,
+  .child-dashboard__continue,
+  .child-dashboard__skills,
+  .child-dashboard__achievements,
+  .child-dashboard__challenge { grid-column: span 3; }
+}
+
+@media (max-width: 640px) {
+  .child-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    width: 100%;
+  }
+  .child-dashboard > * { grid-column: 1 / -1 !important; min-width: 0; }
+  .child-dashboard :is(.rounded-2xl, .rounded-xl) { max-width: 100%; }
+  .child-dashboard__worlds .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+  }
+  .child-dashboard__worlds a { padding: .9rem; }
+  .child-dashboard__worlds a h3 { font-size: 1rem; line-height: 1.3; }
+  .child-dashboard__recommendations .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .85rem;
+  }
+  .child-dashboard :is(.text-3xl, .text-xl) { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 360px) {
+  .child-dashboard__worlds .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .child-dashboard *, .child-dashboard *::before, .child-dashboard *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

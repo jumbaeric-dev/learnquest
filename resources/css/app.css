@@ -13,6 +13,7 @@
 @import "./lqds/screens/dashboard.css";
 @import "./lqds/screens/course.css";
 @import "./lqds/screens/parent-portal.css";
+@import "./lqds/screens/child-dashboard.css";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.php';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
