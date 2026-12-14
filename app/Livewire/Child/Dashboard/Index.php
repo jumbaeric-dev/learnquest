@@ -10,15 +10,18 @@ use App\Services\Child\Learning\LearningContentAccessService;
 use App\Services\Child\Learning\LearningJourneyService;
 use App\Services\Progress\CourseProgressService;
 use Livewire\Component;
+use App\Services\Child\Learning\ChildAgeBandService;
 
 class Index extends Component
 {
     public array $dashboard = [];
+    public ?string $ageGroup = null;
 
     public function mount(
         CurrentChildService $currentChild,
         ChildDashboardLoader $loader,
         UniverseDashboardService $dashboardService,
+        ChildAgeBandService $ageBands,
     ): void {
 
         $child = $currentChild->current();

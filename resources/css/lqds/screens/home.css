@@ -1,0 +1,654 @@
+/*
+|--------------------------------------------------------------------------
+| Child Home: playful, tap-friendly dashboard
+|--------------------------------------------------------------------------
+| Everything is scoped to .lq-home so no other screen is affected.
+| Age bands (data-lq-age) adjust size and hide optional sections.
+*/
+
+.lq-home {
+  --home-ink: #2b2a4c;
+  --home-muted: #5f5e86;
+  --home-soft: #eceaff;
+  --home-gold: #ffc83d;
+  --home-gold-deep: #e8a200;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: var(--home-ink);
+  font-family: "Nunito", var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.lq-home :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.lq-home :is(h1, h2, h3) {
+  font-family: "Baloo 2", "Nunito", var(--font-sans);
+  line-height: 1.15;
+}
+
+/* ---------- Cards and titles ---------- */
+
+.lq-home-card {
+  padding: 1.25rem;
+  border: 3px solid #fff;
+  border-radius: 1.75rem;
+  background: #fff;
+  box-shadow:
+    0 6px 0 rgba(43, 42, 76, 0.07),
+    0 16px 32px rgba(43, 42, 76, 0.08);
+}
+
+.lq-home-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.lq-home-title > span {
+  font-size: 1.75rem;
+}
+
+.lq-home-hint {
+  margin-top: 0.5rem;
+  color: var(--home-muted);
+  font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+
+.lq-home-btn {
+  --btn: #f2680c;
+  --btn-deep: #c24f00;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn);
+  color: #fff;
+  font: 800 1.25rem/1.1 "Baloo 2", "Nunito", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 6px 0 var(--btn-deep),
+    0 12px 20px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.lq-home-btn:hover {
+  transform: translateY(-2px);
+}
+
+.lq-home-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--btn-deep);
+}
+
+.lq-home-btn:focus-visible,
+.lq-home-pill:focus-visible,
+.lq-tabbar__item:focus-visible {
+  outline: 4px solid #ffe08a;
+  outline-offset: 3px;
+}
+
+.lq-home-btn--mint {
+  --btn: #0f9f7c;
+  --btn-deep: #07775c;
+}
+
+.lq-home-btn--block {
+  width: 100%;
+}
+
+.lq-home-btn[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---------- Hero ---------- */
+
+.lq-home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  overflow: hidden;
+  border-radius: 2rem;
+  color: #fff;
+  background: linear-gradient(135deg, #6d5efc 0%, #4f8cff 55%, #2fc4f0 100%);
+  box-shadow:
+    0 8px 0 #4a3fd0,
+    0 18px 34px rgba(79, 70, 229, 0.28);
+}
+
+.lq-home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.4) 0 4px, transparent 5px),
+    radial-gradient(circle at 78% 24%, rgba(255, 255, 255, 0.3) 0 3px, transparent 4px),
+    radial-gradient(circle at 92% 78%, rgba(255, 255, 255, 0.4) 0 5px, transparent 6px),
+    radial-gradient(circle at 46% 90%, rgba(255, 255, 255, 0.25) 0 3px, transparent 4px);
+}
+
+.lq-home-nova {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 3.25rem;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+  animation: lq-home-bob 3.2s ease-in-out infinite;
+}
+
+.lq-home-bubble {
+  position: relative;
+  min-width: 0;
+}
+
+.lq-home-hello {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 800;
+}
+
+.lq-home-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: lq-home-wave 2.4s ease-in-out infinite;
+}
+
+.lq-home-sub {
+  margin-top: 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.lq-home-msg {
+  display: none;
+  margin-top: 0.25rem;
+  opacity: 0.95;
+}
+
+.lq-home-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lq-home-pill:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+@media (min-width: 40rem) {
+  .lq-home-msg {
+    display: block;
+  }
+}
+
+/* ---------- Keep going ---------- */
+
+.lq-home-go {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: linear-gradient(160deg, #fff8e1, #fff);
+}
+
+.lq-home-go__course {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.lq-home-go__lesson {
+  color: var(--home-muted);
+  font-weight: 700;
+}
+
+.lq-home-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lq-home-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--home-soft);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+/* ---------- Progress ---------- */
+
+.lq-home-track {
+  height: 1.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--home-soft);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.lq-home-fill {
+  height: 100%;
+  min-width: 0.9rem;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffc83d, #ff8a3d);
+  transition: width 0.6s ease;
+}
+
+/* ---------- Stats ---------- */
+
+.lq-home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.lq-home-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.8rem 0.4rem;
+  border-radius: 1.4rem;
+  background: var(--stat-bg, #fff3c4);
+  text-align: center;
+}
+
+.lq-home-stat__emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.lq-home-stat strong {
+  font: 800 1.6rem/1 "Baloo 2", "Nunito", sans-serif;
+}
+
+.lq-home-stat__label {
+  color: var(--home-muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.lq-home-levelbar {
+  margin-top: 1rem;
+}
+
+/* ---------- Quest ---------- */
+
+.lq-home-pips {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.lq-home-pip {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px dashed #cfcbee;
+  border-radius: 50%;
+  color: #cfcbee;
+  font-size: 1.4rem;
+}
+
+.lq-home-pip.is-filled {
+  border: 3px solid var(--home-gold-deep);
+  background: #fff3c4;
+  color: var(--home-gold-deep);
+  box-shadow: 0 3px 0 var(--home-gold-deep);
+}
+
+.lq-home-quest-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* ---------- Worlds ---------- */
+
+.lq-home-worlds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .lq-home-worlds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .lq-home-worlds {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lq-home-world {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 9.5rem;
+  padding: 1rem 0.75rem;
+  border-radius: 1.75rem;
+  background: linear-gradient(160deg, var(--tile), var(--tile-deep));
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  box-shadow:
+    0 6px 0 var(--tile-deep),
+    0 14px 22px rgba(43, 42, 76, 0.14);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.lq-home-world:hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.lq-home-world:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--tile-deep);
+}
+
+.lq-home-world:focus-visible {
+  outline: 4px solid #ffe08a;
+  outline-offset: 3px;
+}
+
+.lq-home-world__emoji {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--tile-deep);
+  font-size: 2.25rem;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.lq-home-world__emoji svg {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.lq-home-world__name {
+  font: 800 1.1rem/1.15 "Baloo 2", "Nunito", sans-serif;
+}
+
+.lq-home-world__meta {
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* ---------- Stickers ---------- */
+
+.lq-home-stickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+  gap: 1rem 0.75rem;
+  margin-top: 1rem;
+}
+
+.lq-home-sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  text-align: center;
+}
+
+.lq-home-sticker__face {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 4px solid var(--home-gold);
+  border-radius: 50%;
+  background: #fff7dc;
+  box-shadow: 0 4px 0 var(--home-gold-deep);
+  font-size: 2rem;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.lq-home-sticker__face svg {
+  width: 2.1rem;
+  height: 2.1rem;
+  color: #7c52f0;
+}
+
+.lq-home-sticker.is-empty .lq-home-sticker__face {
+  border: 4px dashed #cfcbee;
+  background: #f3f2fb;
+  box-shadow: none;
+  color: #b3afd6;
+  font-weight: 800;
+}
+
+.lq-home-sticker figcaption {
+  max-width: 5.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* ---------- Try something new / superpowers ---------- */
+
+.lq-home-adventures {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .lq-home-adventures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lq-home-adventure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: 1.5rem;
+  background: var(--home-soft);
+}
+
+.lq-home-adventure__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: #7c52f0;
+  font-size: 1.8rem;
+}
+
+.lq-home-adventure h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.lq-home-skills {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.lq-home-skill__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+  font-weight: 800;
+}
+
+/* ---------- Bottom tab bar (phones) ---------- */
+
+.lq-tabbar-spacer {
+  height: 6rem;
+}
+
+.lq-tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+  border-top: 3px solid var(--home-soft, #eceaff);
+  background: #fff;
+  box-shadow: 0 -8px 24px rgba(43, 42, 76, 0.08);
+}
+
+.lq-tabbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 3.75rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 1.1rem;
+  background: transparent;
+  color: #5f5e86;
+  font: 800 0.75rem/1.1 "Nunito", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lq-tabbar__item.is-active {
+  background: #ece8ff;
+  color: #5a35c4;
+}
+
+.lq-tabbar__icon {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+@media (min-width: 48rem) {
+  .lq-tabbar,
+  .lq-tabbar-spacer {
+    display: none;
+  }
+}
+
+/* ---------- Age bands ---------- */
+
+.lq-home[data-lq-age="3-5"] {
+  gap: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.lq-home[data-lq-age="3-5"] .lq-home-optional {
+  display: none;
+}
+
+.lq-home[data-lq-age="3-5"] .lq-home-world {
+  min-height: 11rem;
+}
+
+.lq-home[data-lq-age="3-5"] .lq-home-world__emoji {
+  width: 5rem;
+  height: 5rem;
+  font-size: 2.75rem;
+}
+
+.lq-home[data-lq-age="10-14"] .lq-home-world {
+  min-height: 8rem;
+}
+
+/* ---------- Motion ---------- */
+
+.lq-home-pop {
+  animation: lq-home-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.lq-home > :nth-child(2) { animation-delay: 60ms; }
+.lq-home > :nth-child(3) { animation-delay: 120ms; }
+.lq-home > :nth-child(4) { animation-delay: 180ms; }
+.lq-home > :nth-child(5) { animation-delay: 240ms; }
+.lq-home > :nth-child(6) { animation-delay: 300ms; }
+.lq-home > :nth-child(7) { animation-delay: 360ms; }
+
+@keyframes lq-home-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lq-home-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes lq-home-wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lq-home *,
+  .lq-tabbar * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -114,6 +114,8 @@ default => null,
         </div>
 
     </main>
+    
+    <x-child.layout.tab-bar :active="$active" />
 
     <livewire:child.layouts.components.floating-actions />
 

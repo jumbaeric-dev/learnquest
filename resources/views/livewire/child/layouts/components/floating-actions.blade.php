@@ -1,6 +1,6 @@
 <div
     x-data="{ open: false }"
-    class="fixed bottom-16 right-5 z-[100]">
+    class="fixed bottom-24 right-5 z-[100] md:bottom-16">
 
     {{-- Actions --}}
     <div
