@@ -1,0 +1,165 @@
+/*
+|--------------------------------------------------------------------------
+| LearnQuest Child Pages — My Universe visual language
+|--------------------------------------------------------------------------
+| Shared playful treatment for Explore, Worlds, Courses, Lessons, Activities,
+| Missions, Profile and Settings. My Universe keeps its own home.css design.
+*/
+.lq-kid-page {
+  --kid-ink: #2b2a4c;
+  --kid-muted: #66658a;
+  --kid-purple: #7058f5;
+  --kid-blue: #3998f5;
+  --kid-mint: #21b995;
+  --kid-gold: #ffc83d;
+  color: var(--kid-ink);
+  font-family: "Nunito", var(--font-sans), sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.lq-kid-page :is(h1,h2,h3,h4) {
+  color: var(--kid-ink);
+  font-family: "Baloo 2", "Nunito", var(--font-sans), sans-serif;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+}
+.lq-kid-page h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.lq-kid-page h2 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); }
+.lq-kid-page h3 { font-size: 1.25rem; }
+.lq-kid-page :is(p,li,label) { color: inherit; }
+.lq-kid-page :is(.text-slate-500,.text-gray-600,.text-slate-600) { color: var(--kid-muted) !important; }
+.lq-kid-page :is(.text-sky-600,.text-sky-700,.text-sky-800) { color: #5945d8 !important; }
+
+/* Cheerful, tactile surfaces */
+.lq-kid-page :is(.lq-glass-card,.lq-card) {
+  border: 3px solid rgba(255,255,255,.96) !important;
+  border-radius: 1.65rem !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 5px 0 rgba(55,48,110,.055), 0 15px 34px rgba(55,48,110,.085) !important;
+  backdrop-filter: blur(10px);
+}
+.lq-kid-page :is(.lq-glass-card,.lq-card):hover {
+  box-shadow: 0 6px 0 rgba(55,48,110,.055), 0 18px 38px rgba(55,48,110,.11) !important;
+}
+.lq-kid-page .lq-course-hero,
+.lq-kid-page .lq-card.lq-card--hero.lq-course-hero {
+  border: 0 !important;
+  border-radius: 2rem !important;
+  box-shadow: 0 7px 0 rgba(74,63,208,.55), 0 18px 36px rgba(79,70,229,.2) !important;
+}
+.lq-kid-page .lq-course-hero__title { color: #fff !important; }
+
+/* Page rhythm and section headers */
+.lq-kid-page > :first-child { min-width: 0; }
+.lq-kid-page .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.65rem; }
+.lq-kid-page .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.lq-kid-page :is(.lq-section-title,.lq-section-heading) { margin-block: .25rem .8rem; }
+.lq-kid-page :is(.lq-section-title h2,.lq-section-heading h2) {
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-weight: 800;
+}
+
+/* Bright, consistent actions */
+.lq-kid-page a[class*="bg-sky-600"],
+.lq-kid-page button[class*="bg-sky-600"],
+.lq-kid-page a[class*="bg-indigo-600"],
+.lq-kid-page button[class*="bg-indigo-600"] {
+  border-radius: 999px !important;
+  background: linear-gradient(135deg,#7058f5,#4d8ff5) !important;
+  box-shadow: 0 4px 0 #5140c7, 0 9px 18px rgba(91,75,210,.18);
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-weight: 800;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.lq-kid-page a[class*="bg-sky-600"]:hover,
+.lq-kid-page button[class*="bg-sky-600"]:hover,
+.lq-kid-page a[class*="bg-indigo-600"]:hover,
+.lq-kid-page button[class*="bg-indigo-600"]:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #5140c7, 0 12px 20px rgba(91,75,210,.2);
+}
+.lq-kid-page :is(button,a):focus-visible,
+.lq-kid-page input:focus-visible,
+.lq-kid-page select:focus-visible,
+.lq-kid-page textarea:focus-visible {
+  outline: 3px solid #ffd76a;
+  outline-offset: 3px;
+}
+
+/* Inputs should feel soft and welcoming, not like admin forms */
+.lq-kid-page :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  border: 2px solid #e6e3fb !important;
+  border-radius: 1rem !important;
+  background: #fff !important;
+  color: var(--kid-ink) !important;
+  min-height: 2.9rem;
+}
+.lq-kid-page :is(input,select,textarea):focus {
+  border-color: #8b7cf8 !important;
+  box-shadow: 0 0 0 4px rgba(112,88,245,.12) !important;
+}
+
+/* Profile avatar and stats */
+.lq-kid-page .lq-avatar {
+  border: 5px solid #fff;
+  box-shadow: 0 5px 0 rgba(81,64,199,.18), 0 12px 24px rgba(81,64,199,.14);
+}
+.lq-kid-page [class*="bg-sky-50"],
+.lq-kid-page [class*="bg-sky-100"] { background-color: #efedff !important; }
+.lq-kid-page [class*="border-sky-100"] { border-color: #e4e0ff !important; }
+
+/* Explore and world tiles: lively, rounded and tappable */
+.lq-kid-page :is(.lq-world-grid,.lq-adventure-grid,.lq-course-grid) { gap: 1rem; }
+.lq-kid-page :is(.lq-world-card,.lq-adventure-card,.lq-course-card) {
+  border: 3px solid #fff;
+  border-radius: 1.55rem;
+  box-shadow: 0 5px 0 rgba(55,48,110,.07), 0 14px 28px rgba(55,48,110,.08);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.lq-kid-page :is(.lq-world-card,.lq-adventure-card,.lq-course-card):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 rgba(55,48,110,.07), 0 18px 32px rgba(55,48,110,.12);
+}
+
+/* Missions and journey steps */
+.lq-kid-page :is(.mission-card,.lq-mission-card,.mission-step) {
+  border-radius: 1.6rem;
+  border: 3px solid #fff;
+  box-shadow: 0 5px 0 rgba(55,48,110,.06), 0 14px 28px rgba(55,48,110,.08);
+}
+
+/* Learning activity: readable focus and playful answer tiles */
+.lq-kid-page [wire\:click*="submitOption"] {
+  border-radius: 1.2rem;
+  border-width: 2px;
+  transition: transform .14s ease, border-color .14s ease, background .14s ease;
+}
+.lq-kid-page [wire\:click*="submitOption"]:not(:disabled):hover {
+  transform: translateY(-2px);
+  border-color: #9a8df8;
+  background: #f5f3ff;
+}
+.lq-kid-page :is(video,iframe) { border-radius: 1.4rem; }
+
+/* Tablet and phone rhythm */
+@media (max-width: 767px) {
+  .lq-kid-page { font-size: 1rem; }
+  .lq-kid-page :is(.lq-glass-card,.lq-card) { border-radius: 1.35rem !important; }
+  .lq-kid-page .lq-course-hero { border-radius: 1.55rem !important; }
+  .lq-kid-page .grid { min-width: 0; }
+  .lq-kid-page :is(button,a) { touch-action: manipulation; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lq-kid-page *, .lq-kid-page *::before, .lq-kid-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

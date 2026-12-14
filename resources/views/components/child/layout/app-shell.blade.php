@@ -107,7 +107,7 @@ default => null,
         <x-child.layout.topbar
             :explorer="$explorer" />
 
-        <div class="lq-page">
+        <div class="lq-page {{ request()->routeIs('child.dashboard') ? '' : 'lq-kid-page' }}">
 
             {{ $slot }}
 
