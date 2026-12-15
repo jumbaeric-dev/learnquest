@@ -1,44 +1,14 @@
-<x-lq.glass-card>
+<section class="lq-kid-header lq-home-pop" style="--hdr-a:#f2680c;--hdr-b:#e8457c;--hdr-deep:#b0390a">
+    <span class="lq-kid-header__emoji" aria-hidden="true">🚀</span>
 
-    <div class="space-y-5">
+    <div>
+        <h1>{{ __('localization.missions') }}</h1>
+        <p>{{ __('localization.mission_greeting', ['name' => $childName]) }}</p>
 
-        {{-- Title --}}
-        <div>
-
-            <h1 class="text-3xl font-bold text-gray-800">
-                🚀 {{ __('localization.missions') }}
-            </h1>
-
-            <p class="text-gray-600 mt-2">
-                {{ __('localization.mission_greeting', ['name' => $childName]) }}
-                
-            </p>
-
+        <div class="lq-home-chips">
+            <span class="lq-home-chip"><span aria-hidden="true">⭐</span> {{ __('localization.level') }} {{ $level }}</span>
+            <span class="lq-home-chip"><span aria-hidden="true">✨</span> {{ $xp }} {{ __('localization.xp') }}</span>
+            <span class="lq-home-chip"><span aria-hidden="true">🔥</span> {{ __('localization.days', ['count' => $streak]) }}</span>
         </div>
-
-        {{-- Explorer Stats --}}
-        <div class="flex flex-wrap gap-3">
-
-            <x-lq.stat-chip
-                icon="⭐"
-                :label="__('localization.level')"
-                :value="$level"
-            />
-
-            <x-lq.stat-chip
-                icon="✨"
-                :label="__('localization.xp')"
-                :value="$xp"
-            />
-
-            <x-lq.stat-chip
-                icon="🔥"
-                :label="__('localization.streak')"
-                :value="__('localization.days', ['count' => $streak])"
-            />
-
-        </div>
-
     </div>
-
-</x-lq.glass-card>
+</section>

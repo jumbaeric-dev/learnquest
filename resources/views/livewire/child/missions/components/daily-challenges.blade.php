@@ -1,107 +1,73 @@
-<div class="space-y-4">
-
+<div>
     @php
         $claimedCount = collect($challenges)->where('claimed', true)->count();
     @endphp
 
-    <x-lq.section-title :subtitle="__('localization.daily_challenges_description')">
-        {{ __('localization.daily_challenges') }}
-    </x-lq.section-title>
+    <section class="lq-home-card lq-home-pop" aria-labelledby="daily-challenges-title">
 
-    @if (! empty($challenges))
+        <h2 id="daily-challenges-title" class="lq-home-title">
+            <span aria-hidden="true">🎯</span>
+            {{ __('localization.daily_challenges') }}
+        </h2>
 
-        <p class="text-sm font-semibold text-slate-500">
-            {{ __('localization.claimed_today', ['claimed' => $claimedCount, 'total' => count($challenges)]) }}
-        </p>
+        <p class="lq-home-hint">{{ __('localization.daily_challenges_description') }}</p>
 
-        <div class="space-y-3">
+        @if (! empty($challenges))
+            <p class="lq-home-hint">
+                {{ __('localization.claimed_today', ['claimed' => $claimedCount, 'total' => count($challenges)]) }}
+            </p>
 
-            @foreach ($challenges as $challenge)
+            <div class="lq-kid-rows" style="margin-top: 0.9rem">
+                @foreach ($challenges as $challenge)
+                    <div
+                        wire:key="challenge-{{ $challenge['key'] }}"
+                        class="lq-kid-row {{ $challenge['claimed'] ? 'is-done' : ($challenge['completed'] ? 'is-next' : '') }}"
+                    >
+                        <span class="lq-kid-dot" aria-hidden="true">
+                            <x-lq.world-icon :name="$challenge['icon'] ?? null" class="h-7 w-7" fallback="🎯" />
+                        </span>
 
-                <x-lq.glass-card wire:key="challenge-{{ $challenge['key'] }}">
+                        <div class="lq-kid-row__body">
+                            <p class="lq-kid-row__title">{{ $challenge['title'] }}</p>
 
-                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                            @if ($challenge['description'])
+                                <p class="lq-kid-row__desc">{{ $challenge['description'] }}</p>
+                            @endif
 
-                        <div class="flex items-center gap-4">
-
-                            <div class="text-3xl">
-                                <x-lq.world-icon :name="$challenge['icon'] ?? null" class="h-8 w-8" fallback="🎯" />
-                            </div>
-
-                            <div>
-                                <h3 class="font-bold text-slate-800">
-                                    {{ $challenge['title'] }}
-                                </h3>
-
-                                @if ($challenge['description'])
-                                    <p class="text-sm text-slate-500">
-                                        {{ $challenge['description'] }}
-                                    </p>
-                                @endif
-
-                                <p class="text-sm font-semibold text-indigo-600">
-                                    +{{ $challenge['xp'] }} XP
-                                </p>
-                            </div>
-
+                            <p class="lq-kid-row__meta">⭐ +{{ $challenge['xp'] }} XP</p>
                         </div>
 
-
-                        <div class="shrink-0">
-
+                        <div class="lq-kid-row__action">
                             @if ($challenge['claimed'])
-
-                                <x-lq.badge variant="success">
-                                    {{ __('localization.claimed') }}
-                                </x-lq.badge>
-
+                                <span class="lq-kid-pill lq-kid-pill--done">✓ {{ __('localization.claimed') }}</span>
                             @elseif ($challenge['completed'])
-
-                                <x-lq.button
+                                <button
                                     type="button"
                                     wire:click="claim('{{ $challenge['key'] }}')"
                                     wire:loading.attr="disabled"
                                     wire:target="claim"
-                                    variant="primary"
-                                    size="sm"
+                                    class="lq-home-btn lq-home-btn--sm"
                                 >
                                     {{ __('localization.claim_xp', ['xp' => $challenge['xp']]) }}
-                                </x-lq.button>
-
+                                </button>
                             @elseif ($challenge['key'] === 'ask_nova')
-
-                                <x-lq.button
+                                <button
                                     type="button"
                                     wire:click="$dispatch('open-nova-chat')"
-                                    variant="secondary"
-                                    size="sm"
+                                    class="lq-home-btn lq-home-btn--mint lq-home-btn--sm"
                                 >
                                     {{ __('localization.ask_nova') }}
-                                </x-lq.button>
-
+                                </button>
                             @else
-
-                                <x-lq.button
-                                    tag="a"
-                                    href="{{ route('child.explore') }}"
-                                    variant="secondary"
-                                    size="sm"
-                                >
+                                <a href="{{ route('child.explore') }}" class="lq-home-btn lq-home-btn--mint lq-home-btn--sm">
                                     {{ __('localization.lets_go') }}
-                                </x-lq.button>
-
+                                </a>
                             @endif
-
                         </div>
-
                     </div>
+                @endforeach
+            </div>
+        @endif
 
-                </x-lq.glass-card>
-
-            @endforeach
-
-        </div>
-
-    @endif
-
+    </section>
 </div>

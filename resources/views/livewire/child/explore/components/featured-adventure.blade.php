@@ -1,59 +1,32 @@
-<div class="px-4">
-
+<div>
     @if($adventure)
-    <x-lq.glass-card>
+        <section class="lq-home-card lq-home-go lq-home-pop" aria-labelledby="featured-adventure-title">
 
-        <div class="relative overflow-hidden">
+            <h2 id="featured-adventure-title" class="lq-home-title">
+                <span aria-hidden="true">⭐</span>
+                {{ __('localization.featured_adventure') }}
+            </h2>
 
+            <div class="lq-kid-feature">
+                <span class="lq-home-adventure__icon" aria-hidden="true">
+                    <x-lq.world-icon :name="$adventure['icon'] ?? null" fallback="🚀" class="h-9 w-9" />
+                </span>
 
-            <div class="flex items-center gap-4">
+                <div>
+                    <p class="lq-home-go__course">{{ $adventure['title'] }}</p>
+                    <p class="lq-home-go__lesson">{{ $adventure['description'] }}</p>
 
-
-                <div class="text-6xl">
-                    <x-lq.world-icon :name="$adventure['icon'] ?? null" class="h-14 w-14" fallback="🚀" />
-                </div>
-
-
-                <div class="flex-1">
-
-                    <h2 class="text-xl font-bold text-gray-800">
-                        {{ $adventure['title'] }}
-                    </h2>
-
-
-                    <p class="text-sm text-gray-600 mt-1">
-                        {{ $adventure['description'] }}
-                    </p>
-
-
-                    <div class="mt-3">
-
-                        <x-lq.button wire:click="startAdventure">
-                            {{ __('localization.start_adventure') }}
-                        </x-lq.button>
-
+                    <div class="lq-home-chips" style="margin-top: 0.6rem">
+                        <span class="lq-home-chip"><span aria-hidden="true">⭐</span> +{{ $adventure['xp'] }} XP</span>
                     </div>
-
                 </div>
-
-
             </div>
 
+            <button type="button" wire:click="startAdventure" class="lq-home-btn lq-home-btn--block">
+                <span aria-hidden="true">🚀</span>
+                {{ __('localization.start_adventure') }}
+            </button>
 
-            <div class="absolute right-4 bottom-3">
-
-                <x-lq.badge>
-                    +{{ $adventure['xp'] }} XP
-                </x-lq.badge>
-
-            </div>
-
-
-        </div>
-
-
-    </x-lq.glass-card>
+        </section>
     @endif
-
-
 </div>

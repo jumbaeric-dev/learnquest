@@ -1,93 +1,40 @@
-<x-lq.glass-card class="overflow-hidden">
+<section class="lq-kid-hero lq-home-pop" style="--hero-a: {{ $hero['themeColor'] }}" aria-labelledby="world-title">
 
-    <div
-        class="relative rounded-3xl p-8 text-white"
-        style="
-            background:
-            linear-gradient(
-                135deg,
-                {{ $hero['themeColor'] }},
-                #111827
-            );
-        ">
+    @if($hero['coverImage'])
+        <img src="{{ asset('storage/' . $hero['coverImage']) }}" alt="" class="lq-kid-hero__cover">
+    @endif
 
-        {{-- Background Artwork --}}
-        @if($hero['coverImage'])
-        <img
-            src="{{ asset('storage/' . $hero['coverImage']) }}"
-            alt="{{ $hero['name'] }}"
-            class="absolute inset-0 h-full w-full object-cover opacity-20">
-        @endif
+    <div class="lq-kid-hero__top">
+        <span class="lq-kid-hero__icon" aria-hidden="true">
+            <x-lq.world-icon :name="$hero['icon'] ?? null" fallback="🌍" class="h-10 w-10" />
+        </span>
 
-        <div class="relative z-10">
+        <div>
+            <h1 id="world-title">{{ $hero['name'] }}</h1>
 
-            {{-- World icon --}}
-            <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 text-4xl ring-1 ring-white/20">
-                <x-lq.world-icon
-                    :name="$hero['icon'] ?? null"
-                    fallback="🌍"
-                    class="h-10 w-10 text-white"
-                />
-            </div>
-
-            {{-- Title --}}
-            <h1 class="text-4xl font-black">
-                {{ $hero['name'] }}
-            </h1>
-
-            {{-- Tagline --}}
             @if($hero['tagline'])
-            <p class="mt-2 text-lg text-white/90">
-                {{ $hero['tagline'] }}
-            </p>
+                <p class="lq-kid-hero__text">{{ $hero['tagline'] }}</p>
             @endif
-
-            {{-- Story --}}
-            @if($hero['storyIntro'])
-            <p class="mt-6 max-w-3xl leading-relaxed text-white/80">
-                {{ $hero['storyIntro'] }}
-            </p>
-            @endif
-
-            <div class="mt-8 flex flex-wrap gap-3">
-
-                <x-lq.stat-chip
-                    icon="📚"
-                    label="{{ __('localization.world_courses') }}"
-                    :value="$hero['courses']" />
-
-                <x-lq.stat-chip
-                    icon="⭐"
-                    label="{{ __('localization.world_difficulty') }}"
-                    :value="$hero['difficulty']" />
-
-                @if($hero['heroCharacter'])
-
-                <x-lq.stat-chip
-                    icon="🧙"
-                    label="{{ __('localization.world_guide') }}"
-                    :value="$hero['heroCharacter']" />
-
-                @endif
-
-            </div>
-
-            @if($journey)
-            <div class="mt-8">
-
-                <x-lq.button
-                    wire:click="continueJourney"
-                    size="lg"
-                    color="white"
-                    icon="heroicon-o-play">
-                    {{ __('localization.continue_journey') }}
-                </x-lq.button>
-
-            </div>
-            @endif
-
         </div>
-
     </div>
 
-</x-lq.glass-card>
+    @if($hero['storyIntro'])
+        <p class="lq-kid-hero__text">{{ $hero['storyIntro'] }}</p>
+    @endif
+
+    <div class="lq-home-chips">
+        <span class="lq-home-chip"><span aria-hidden="true">📚</span> {{ $hero['courses'] }} {{ __('localization.world_courses') }}</span>
+        <span class="lq-home-chip"><span aria-hidden="true">⭐</span> {{ $hero['difficulty'] }}</span>
+
+        @if($hero['heroCharacter'])
+            <span class="lq-home-chip"><span aria-hidden="true">🧙</span> {{ $hero['heroCharacter'] }}</span>
+        @endif
+    </div>
+
+    @if($journey)
+        <button type="button" wire:click="continueJourney" class="lq-home-btn lq-home-btn--ghost">
+            <span aria-hidden="true">▶️</span> {{ __('localization.continue_journey') }}
+        </button>
+    @endif
+
+</section>

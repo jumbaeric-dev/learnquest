@@ -1,33 +1,27 @@
-<x-lq.glass-card>
+<section class="lq-home-card lq-home-go lq-home-pop" aria-label="{{ __('localization.continue_where_left_off') }}">
 
-    <div class="flex items-center justify-between gap-4">
+    <h2 class="lq-home-title">
+        <span aria-hidden="true">🚀</span>
+        {{ __('localization.continue_where_left_off') }}
+    </h2>
 
-        <div class="min-w-0">
-
-            <p class="text-xs font-semibold uppercase tracking-wide text-indigo-500">
-                {{ __('localization.continue_where_left_off') }}
-            </p>
-
-            <h3 class="mt-1 truncate text-lg font-bold text-slate-800">
-                {{ $journey['course'] }}
-            </h3>
-
-            <p class="truncate text-sm text-slate-500">
-                {{ $journey['lesson'] }}
-            </p>
-
-            <div class="mt-3 max-w-xs">
-                <div class="lq-progress">
-                    <span style="width: {{ $journey['progress'] }}%;"></span>
-                </div>
-            </div>
-
-        </div>
-
-        <x-lq.button wire:click="continueJourney">
-            {{ $journey['buttonText'] }}
-        </x-lq.button>
-
+    <div>
+        <p class="lq-home-go__course">{{ $journey['course'] }}</p>
+        <p class="lq-home-go__lesson">{{ $journey['lesson'] }}</p>
     </div>
 
-</x-lq.glass-card>
+    <div
+        class="lq-home-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="{{ (int) $journey['progress'] }}"
+    >
+        <div class="lq-home-fill" style="width: {{ (int) $journey['progress'] }}%"></div>
+    </div>
+
+    <button type="button" wire:click="continueJourney" class="lq-home-btn lq-home-btn--block">
+        {{ $journey['buttonText'] }}
+    </button>
+
+</section>

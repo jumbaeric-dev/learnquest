@@ -1,87 +1,25 @@
-<x-lq.glass-card
+<div class="contents">
+    <article class="lq-kid-course">
 
-    class="
-        transition
-        duration-300
-        hover:-translate-y-2
-        hover:shadow-2xl
-    ">
+        <span class="lq-home-adventure__icon" aria-hidden="true">
+            <x-lq.world-icon :name="$mission['icon'] ?? null" class="h-8 w-8" fallback="🚀" />
+        </span>
 
-    <div class="space-y-4">
-
-
-        {{-- Icon --}}
-        <div class="text-4xl">
-
-            <x-lq.world-icon :name="$mission['icon'] ?? null" class="h-10 w-10" fallback="🚀" />
-
-        </div>
-
-
-
-        {{-- Title --}}
         <div>
-
-            <h3 class="text-xl font-bold text-gray-800">
-
-                {{ $mission['title'] }}
-
-            </h3>
-
-
-            <p class="text-sm text-indigo-600">
-
-                {{ $mission['category'] }}
-
-            </p>
-
+            <h3>{{ $mission['title'] }}</h3>
+            <span class="lq-kid-pill">{{ $mission['category'] }}</span>
         </div>
 
+        <p class="lq-kid-clamp">{{ $mission['description'] }}</p>
 
-
-
-        {{-- Description --}}
-        <p class="text-gray-600 text-sm">
-
-            {{ $mission['description'] }}
-
-        </p>
-
-
-
-
-        {{-- Stats --}}
-        <div class="flex flex-wrap gap-2">
-
-
-            <x-lq.stat-chip
-                icon="⭐"
-                :label="__('localization.xp')"
-                :value="$mission['xp']" />
-
-
-            <x-lq.stat-chip
-                icon="⏱"
-                :label="__('localization.time')"
-                :value="$mission['time']" />
-
-
+        <div class="lq-home-chips">
+            <span class="lq-home-chip"><span aria-hidden="true">⭐</span> {{ $mission['xp'] }} {{ __('localization.xp') }}</span>
+            <span class="lq-home-chip"><span aria-hidden="true">⏱️</span> {{ $mission['time'] }}</span>
         </div>
 
-
-
-
-        {{-- Button --}}
-        <x-lq.button
-            wire:click="startMission">
-
+        <button type="button" wire:click="startMission" class="lq-home-btn lq-home-btn--mint lq-home-btn--block">
             {{ __('localization.mission_start') }}
+        </button>
 
-        </x-lq.button>
-
-
-
-    </div>
-
-
-</x-lq.glass-card>
+    </article>
+</div>

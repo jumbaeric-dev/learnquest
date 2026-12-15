@@ -3,157 +3,105 @@
     :explorer="$explorer"
     active="courses"
 >
-
     @php
         $course = $lesson->module->course;
     @endphp
 
-    <x-child.layout.section-stack spacing="relaxed">
+    <div class="lq-home lq-kid">
 
-        {{-- Back link --}}
-        <div>
-            <x-lq.button
-                tag="a"
-                href="{{ route('learn.course', $course) }}"
-                variant="secondary"
-                size="sm"
-            >
-                ← {{ __('localization.back_to_course') }}
-            </x-lq.button>
-        </div>
+        <a href="{{ route('learn.course', $course) }}" class="lq-kid-back">
+            <span aria-hidden="true">←</span> {{ __('localization.back_to_course') }}
+        </a>
 
-
-        {{-- Lesson hero --}}
-        <x-lq.glass-card
-            variant="hero"
-            padding="lg"
-            class="lq-course-hero"
+        <section
+            class="lq-kid-hero lq-kid-hero--split lq-home-pop"
+            style="--hero-a: {{ $course->subject?->theme_color ?? '#6d5efc' }}"
+            aria-labelledby="lesson-title"
         >
-            <div class="lq-course-hero__inner">
+            <div class="lq-kid-hero__top">
+                <span class="lq-kid-hero__icon" aria-hidden="true">
+                    <x-lq.world-icon :name="$course->subject?->icon" fallback="📘" class="h-10 w-10" />
+                </span>
 
-                <div class="lq-course-hero__main">
+                <div>
+                    <div class="lq-kid-hero__tags">
+                        <span class="lq-kid-tag">📚 {{ $course->localized('title') }}</span>
 
-                    <div class="lq-course-hero__icon" aria-hidden="true">
-                        <x-lq.world-icon
-                            :name="$course->subject?->icon"
-                            fallback="📘"
-                            class="h-10 w-10"
-                        />
-                    </div>
-
-                    <div class="lq-course-hero__body">
-
-                        <div class="lq-course-hero__tags">
-
-                            <span class="lq-course-hero__tag">
-                                📚 {{ $course->localized('title') }}
-                            </span>
-
-                            @if ($lesson->estimated_minutes)
-                                <span class="lq-course-hero__tag">
-                                    ⏱ {{ $lesson->estimated_minutes }} min
-                                </span>
-                            @endif
-
-                        </div>
-
-                        <h1 class="lq-course-hero__title">
-                            {{ $lesson->localized('title') }}
-                        </h1>
-
-                        @if ($lesson->localized('description'))
-                            <p class="lq-course-hero__description">
-                                {{ $lesson->localized('description') }}
-                            </p>
+                        @if ($lesson->estimated_minutes)
+                            <span class="lq-kid-tag">⏱ {{ $lesson->estimated_minutes }} min</span>
                         @endif
-
                     </div>
 
+                    <h1 id="lesson-title">{{ $lesson->localized('title') }}</h1>
+
+                    @if ($lesson->localized('description'))
+                        <p class="lq-kid-hero__text">{{ $lesson->localized('description') }}</p>
+                    @endif
                 </div>
-
-
-                {{-- Progress panel --}}
-                <div class="lq-course-hero__progress">
-
-                    <div class="lq-course-hero__progress-head">
-                        <span class="lq-course-hero__progress-label">
-                            {{ __('localization.your_progress') }}
-                        </span>
-
-                        <strong class="lq-course-hero__progress-value">
-                            {{ $this->progressPercentage }}%
-                        </strong>
-                    </div>
-
-                    <div class="lq-course-hero__track">
-                        <div
-                            class="lq-course-hero__fill"
-                            style="width: {{ $this->progressPercentage }}%"
-                        ></div>
-                    </div>
-
-                    <p class="lq-course-hero__meta">
-                        @if ($this->isCompleted)
-                            {{ __('localization.lesson_completed_amazing') }}
-                        @else
-                            {{ __('localization.activities_completed_count', ['completed' => $this->completedActivities, 'total' => $this->totalActivities]) }}
-                        @endif
-                    </p>
-
-                </div>
-
             </div>
 
-        </x-lq.glass-card>
+            <div class="lq-kid-meter">
+                <div class="lq-kid-meter__head">
+                    <span>{{ __('localization.your_progress') }}</span>
+                    <strong>{{ $this->progressPercentage }}%</strong>
+                </div>
 
+                <div
+                    class="lq-home-track"
+                    role="progressbar"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="{{ $this->progressPercentage }}"
+                >
+                    <div class="lq-home-fill" style="width: {{ $this->progressPercentage }}%"></div>
+                </div>
 
-        {{-- Quick stats --}}
-        <div class="grid grid-cols-3 gap-4">
+                <p class="lq-kid-meter__meta">
+                    @if ($this->isCompleted)
+                        {{ __('localization.lesson_completed_amazing') }}
+                    @else
+                        {{ __('localization.activities_completed_count', ['completed' => $this->completedActivities, 'total' => $this->totalActivities]) }}
+                    @endif
+                </p>
+            </div>
+        </section>
 
-            <x-lq.stat-chip
-                icon="🎯"
-                :value="$this->totalActivities"
-                label="{{ __('localization.activities') }}"
-                variant="primary"
-            />
+        <div class="lq-kid-statgrid lq-kid-statgrid--3">
+            <div class="lq-home-stat" style="--stat-bg:#e9e2ff">
+                <span class="lq-home-stat__emoji" aria-hidden="true">🎯</span>
+                <strong>{{ $this->totalActivities }}</strong>
+                <span class="lq-home-stat__label">{{ __('localization.activities') }}</span>
+            </div>
 
-            <x-lq.stat-chip
-                icon="✅"
-                :value="$this->completedActivities"
-                label="{{ __('localization.completed') }}"
-                variant="success"
-            />
+            <div class="lq-home-stat" style="--stat-bg:#d9f7ec">
+                <span class="lq-home-stat__emoji" aria-hidden="true">✅</span>
+                <strong>{{ $this->completedActivities }}</strong>
+                <span class="lq-home-stat__label">{{ __('localization.completed') }}</span>
+            </div>
 
-            <x-lq.stat-chip
-                icon="⭐"
-                :value="$lesson->xp_reward ?? 0"
-                label="{{ __('localization.lesson_xp') }}"
-                variant="reward"
-            />
-
+            <div class="lq-home-stat" style="--stat-bg:#fff3c4">
+                <span class="lq-home-stat__emoji" aria-hidden="true">⭐</span>
+                <strong>{{ $lesson->xp_reward ?? 0 }}</strong>
+                <span class="lq-home-stat__label">{{ __('localization.lesson_xp') }}</span>
+            </div>
         </div>
 
-
-        {{-- Activities --}}
-        <x-lq.section-title subtitle="{{ __('localization.finish_every_activity') }}">
-            🧩 {{ __('localization.activities') }}
-        </x-lq.section-title>
+        <h2 class="lq-home-title">
+            <span aria-hidden="true">🧩</span>
+            {{ __('localization.activities') }}
+        </h2>
+        <p class="lq-home-hint" style="margin-top:-0.75rem">{{ __('localization.finish_every_activity') }}</p>
 
         @php
             $nextActivityFound = false;
         @endphp
 
         @if ($lesson->activities->isNotEmpty())
-
-            <x-lq.glass-card padding="lg">
-
-                <div class="space-y-3">
-
+            <section class="lq-home-card">
+                <div class="lq-kid-rows">
                     @foreach ($lesson->activities as $index => $activity)
-
                         @php
                             $completed = $this->isActivityCompleted($activity->id);
-
                             $isNext = ! $this->isCompleted && ! $completed && ! $nextActivityFound;
 
                             if ($isNext) {
@@ -161,113 +109,60 @@
                             }
 
                             [$typeIcon, $typeLabel] = match ($activity->activity_type) {
-                                'quiz' => ['❓', __('localization.quiz') ],
-                                'story' => ['📖', __('localization.story') ],
-                                'project' => ['🛠️', __('localization.project') ],
-                                'ai_chat' => ['🤖', __('localization.chat_with_ai') ],
-                                'coding_challenge' => ['💻', __('localization.coding_challenge') ],
-                                'video' => ['🎬', __('localization.video') ],
+                                'quiz' => ['❓', __('localization.quiz')],
+                                'story' => ['📖', __('localization.story')],
+                                'project' => ['🛠️', __('localization.project')],
+                                'ai_chat' => ['🤖', __('localization.chat_with_ai')],
+                                'coding_challenge' => ['💻', __('localization.coding_challenge')],
+                                'video' => ['🎬', __('localization.video')],
                                 default => ['🎯', ucfirst(str_replace('_', ' ', (string) $activity->activity_type))],
                             };
                         @endphp
 
                         <article
                             wire:key="activity-{{ $activity->id }}"
-                            @class([
-                                'flex flex-col gap-4 rounded-2xl border p-4 transition hover:shadow-md sm:flex-row sm:items-center',
-                                'border-emerald-200 bg-emerald-50/60' => $completed,
-                                'bg-[color:var(--lq-theme-soft)]' => $isNext,
-                                'border-slate-200 bg-white' => ! $completed && ! $isNext,
-                            ])
-                            @style([
-                                'border-color: color-mix(in srgb, var(--lq-theme-primary) 35%, transparent)' => $isNext,
-                            ])
+                            @class(['lq-kid-row', 'is-done' => $completed, 'is-next' => $isNext, 'is-locked' => ! $completed && ! $isNext])
                         >
+                            <span class="lq-kid-dot" aria-hidden="true">
+                                @if ($completed) ✓ @else {{ $typeIcon }} @endif
+                            </span>
 
-                            <div
-                                @class([
-                                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl',
-                                    'bg-emerald-500 text-white' => $completed,
-                                    'bg-white' => ! $completed,
-                                ])
-                            >
-                                @if ($completed)
-                                    ✓
-                                @else
-                                    {{ $typeIcon }}
-                                @endif
-                            </div>
-
-
-                            <div class="min-w-0 flex-1 space-y-1">
-
-                                <div class="flex flex-wrap items-center gap-2">
-
-                                    <h3 class="font-semibold text-slate-800">
-                                        {{ $activity->localized('title') }}
-                                    </h3>
+                            <div class="lq-kid-row__body">
+                                <h3 class="lq-kid-row__title">
+                                    {{ $activity->localized('title') }}
 
                                     @if ($isNext)
-                                        <x-lq.badge variant="primary" size="sm">
-                                            {{ __('localization.up_next') }}
-                                        </x-lq.badge>
+                                        <span class="lq-kid-pill lq-kid-pill--next">{{ __('localization.up_next') }}</span>
                                     @endif
+                                </h3>
 
-                                </div>
-
-                                <p class="text-xs font-medium text-slate-400">
-                                    {{ $typeIcon }} {{ $typeLabel }}
-                                    ·
-                                    ⭐ {{ $activity->xp_reward }} XP
+                                <p class="lq-kid-row__meta">
+                                    {{ $typeIcon }} {{ $typeLabel }} · ⭐ {{ $activity->xp_reward }} XP
                                 </p>
-
                             </div>
 
-
-                            <div class="flex shrink-0 flex-col items-start gap-2 sm:items-end">
-
+                            <div class="lq-kid-row__action">
                                 @if ($completed)
-                                    <x-lq.badge variant="success">
-                                        ✓ {{ __('localization.completed') }}
-                                    </x-lq.badge>
+                                    <span class="lq-kid-pill lq-kid-pill--done">✓ {{ __('localization.completed') }}</span>
 
-                                    <x-lq.button
-                                        tag="a"
-                                        href="{{ route('learn.activity', $activity) }}"
-                                        variant="secondary"
-                                        size="sm"
-                                    >
+                                    <a href="{{ route('learn.activity', $activity) }}" class="lq-home-btn lq-home-btn--ghost lq-home-btn--sm">
                                         {{ __('localization.review') }}
-                                    </x-lq.button>
-
+                                    </a>
                                 @elseif ($isNext)
-                                    <x-lq.button
-                                        tag="a"
-                                        href="{{ route('learn.activity', $activity) }}"
-                                        variant="primary"
-                                        size="sm"
-                                    >
+                                    <a href="{{ route('learn.activity', $activity) }}" class="lq-home-btn lq-home-btn--sm">
                                         {{ __('localization.start') }}
-                                    </x-lq.button>
-
+                                    </a>
                                 @else
-                                    <span class="inline-flex items-center rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-500">
-                                        {{ __('localization.complete_previous_activity') }}
+                                    <span class="lq-kid-pill lq-kid-pill--lock">
+                                        🔒 {{ __('localization.complete_previous_activity') }}
                                     </span>
                                 @endif
-
                             </div>
-
                         </article>
-
                     @endforeach
-
                 </div>
-
-            </x-lq.glass-card>
-
+            </section>
         @else
-
             <x-lq.empty-state
                 icon="🚀"
                 title="{{ __('localization.activities_on_the_way') }}"
@@ -275,41 +170,28 @@
                 :action="__('localization.back_to_course')"
                 href="{{ route('learn.course', $course) }}"
             />
-
         @endif
 
-
-        {{-- Finished: send them onward --}}
         @if ($this->isCompleted)
-
-            <x-lq.glass-card padding="lg">
-
-                <div class="mx-auto max-w-md space-y-4 text-center">
-
-                    <div class="text-5xl">🎉</div>
-
-                    <h2 class="text-2xl font-extrabold text-slate-800">
-                        {{ __('localization.lesson_complete') }}
-                    </h2>
-
-                    <p class="text-slate-600">
-                        {{ __('localization.lesson_finish_message') }}
-                    </p>
-
-                    <x-lq.button
-                        tag="a"
-                        href="{{ route('learn.course', $course) }}"
-                        variant="primary"
-                    >
-                        🗺️ {{ __('localization.back_to_adventure_map') }}
-                    </x-lq.button>
-
+            <section class="lq-home-card lq-kid-celebrate lq-home-pop">
+                <div class="lq-kid-confetti" aria-hidden="true">
+                    <span style="--x:10%;--d:0s">🎉</span>
+                    <span style="--x:30%;--d:.3s">⭐</span>
+                    <span style="--x:55%;--d:.1s">🎊</span>
+                    <span style="--x:75%;--d:.4s">✨</span>
+                    <span style="--x:90%;--d:.2s">🌟</span>
                 </div>
 
-            </x-lq.glass-card>
+                <span class="lq-kid-celebrate__emoji" aria-hidden="true">🎉</span>
+                <h2>{{ __('localization.lesson_complete') }}</h2>
+                <p>{{ __('localization.lesson_finish_message') }}</p>
 
+                <a href="{{ route('learn.course', $course) }}" class="lq-home-btn">
+                    🗺️ {{ __('localization.back_to_adventure_map') }}
+                </a>
+            </section>
         @endif
 
-    </x-child.layout.section-stack>
+    </div>
 
 </x-child.layout.app-shell>

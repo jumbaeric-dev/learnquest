@@ -1,65 +1,22 @@
-<div class="space-y-4">
-
-
-    <h2 class="text-xl font-bold text-gray-800">
-
-        🧭 {{ __('localization.explore_missions') }}
-
+<div>
+    <h2 class="lq-home-title" style="margin-bottom: 0.5rem">
+        <span aria-hidden="true">🧭</span>
+        {{ __('localization.explore_missions') }}
     </h2>
 
-
-
-    <div class="flex gap-3 overflow-x-auto pb-2">
-
-
+    <div class="lq-kid-chips">
         @foreach($categories as $category)
-
-
             <button
-
+                type="button"
                 wire:click="selectCategory('{{ $category['name'] }}')"
-
-                class="
-                    flex items-center gap-2
-                    px-4 py-3
-                    rounded-2xl
-                    whitespace-nowrap
-                    transition
-                    border
-                    shadow-sm
-
-                    @if($selectedCategory === $category['name'])
-                        bg-indigo-500
-                        text-white
-                    @else
-                        bg-white/70
-                        text-gray-700
-                    @endif
-                "
-
+                class="lq-kid-chip {{ $selectedCategory === $category['name'] ? 'is-selected' : '' }}"
+                @if($selectedCategory === $category['name']) aria-pressed="true" @else aria-pressed="false" @endif
             >
-
-                <span class="text-xl">
-
+                <span aria-hidden="true">
                     <x-lq.world-icon :name="$category['icon'] ?? null" class="h-5 w-5" fallback="🌍" />
-
                 </span>
-
-
-                <span class="font-semibold">
-
-                    {{ $category['label'] ?? $category['name'] }}
-
-                </span>
-
-
+                <span>{{ $category['label'] ?? $category['name'] }}</span>
             </button>
-
-
         @endforeach
-
-
     </div>
-
-
 </div>

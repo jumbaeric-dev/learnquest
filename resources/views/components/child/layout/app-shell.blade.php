@@ -22,11 +22,17 @@ request()->routeIs(
 ) => 'courses',
 default => null,
 };
+// The child's "Reduce animations" setting switches off all motion.
+$reduceMotion = (bool) data_get(
+app(\App\Services\Child\Context\CurrentChildService::class)->current(),
+'settings.reduced_animations',
+false
+);
 @endphp
 
 <div
     data-lq-theme="{{ $theme }}"
-    class="lq-universe lq-universe-shell"
+    @class(['lq-universe', 'lq-universe-shell', 'lq-reduce-motion' => $reduceMotion])
     x-data="{
         mobileMenuOpen: false,
         profileOpen: false,
@@ -114,7 +120,7 @@ default => null,
         </div>
 
     </main>
-    
+
     <x-child.layout.tab-bar :active="$active" />
 
     <livewire:child.layouts.components.floating-actions />

@@ -1,15 +1,8 @@
 <x-child.layout.app-shell theme="sky">
-
-    <x-child.layout.section-stack spacing="relaxed">
-
+    <div class="lq-home lq-kid">
         <x-child.explore.explore-header />
-
         <livewire:child.explore.components.featured-adventure />
-
         <livewire:child.explore.components.learning-worlds />
-
         <livewire:child.explore.components.recommended-lessons />
-
-    </x-child.layout.section-stack>
-
+    </div>
 </x-child.layout.app-shell>
