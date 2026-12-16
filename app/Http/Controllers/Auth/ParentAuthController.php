@@ -6,13 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
-use App\Notifications\WelcomeParentNotification;
+use App\Services\ParentPortal\ParentRegistrationService;
 
 class ParentAuthController extends Controller
 {
@@ -94,7 +93,7 @@ class ParentAuthController extends Controller
     return view("auth.parent-register");
   }
 
-  public function register(Request $request)
+  public function register(Request $request, ParentRegistrationService $registration)
   {
     $data = $request->validate([
       "name" => ["required", "string", "max:255"],
@@ -108,37 +107,9 @@ class ParentAuthController extends Controller
       "password" => ["required", "confirmed", Password::min(8)],
     ]);
 
-    $user = DB::transaction(function () use ($data) {
-      $user = User::create([
-        "name" => trim($data["name"]),
-        "email" => Str::lower(trim($data["email"])),
-        "password" => $data["password"], // hashed by the model cast
-        "free_plan_grandfathered" => (bool) config("learnquest.billing.free_plan_enabled", true),
-      ]);
-
-      $user->assignRole("parent");
-
-      return $user;
-    });
+    $user = $registration->register($data);
 
     Auth::login($user);
-
-    try {
-      $user->sendEmailVerificationNotification();
-    } catch (\Throwable $exception) {
-      report($exception);
-    }
-
-    // With the switch on, the trial starts when the email is verified instead.
-    $trial = config("learnquest.billing.trial.requires_verified_email")
-      ? null
-      : app(\App\Services\Billing\SubscriptionService::class)->startTrialIfEligible($user);
-
-    try {
-      $user->notify(new WelcomeParentNotification($trial?->ends_at));
-    } catch (\Throwable $exception) {
-      report($exception);
-    }
     
     $request->session()->regenerate();
     $request->session()->forget("active_child_id");

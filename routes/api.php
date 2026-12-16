@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\Child\HomeController;
 use App\Http\Controllers\Api\V1\Child\LearningController;
 use App\Http\Controllers\Api\V1\Child\NovaController;
 use App\Http\Controllers\Api\V1\Child\ProfileController;
+use App\Http\Controllers\Api\V1\Parent\ChildrenController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -31,10 +32,29 @@ Route::prefix('v1')->name('api.v1.')->middleware('api.locale')->group(function (
     Route::post('/auth/parent/login', [AuthController::class, 'parentLogin'])
         ->middleware('throttle:20,1')
         ->name('auth.parent.login');
+    Route::post('/auth/parent/register', [AuthController::class, 'registerParent'])
+        ->middleware('throttle:6,1')
+        ->name('auth.parent.register');
 
     Route::middleware(['auth:sanctum', 'throttle:120,1'])->group(function () {
         Route::get('/me', [AuthController::class, 'me'])->name('me');
         Route::post('/auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
+
+        Route::prefix('parent')
+            ->name('parent.')
+            ->middleware(['api.parent', 'ability:parent'])
+            ->group(function () {
+                Route::get('/children', [ChildrenController::class, 'index'])->name('children.index');
+                Route::post('/children', [ChildrenController::class, 'store'])->name('children.store');
+                Route::patch('/children/{child}', [ChildrenController::class, 'update'])
+                    ->whereNumber('child')->name('children.update');
+                Route::patch('/children/{child}/status', [ChildrenController::class, 'setActive'])
+                    ->whereNumber('child')->name('children.status');
+                Route::post('/children/{child}/pin', [ChildrenController::class, 'resetPin'])
+                    ->whereNumber('child')->name('children.pin');
+                Route::delete('/children/{child}', [ChildrenController::class, 'destroy'])
+                    ->whereNumber('child')->name('children.destroy');
+            });
 
         Route::prefix('child')
             ->name('child.')

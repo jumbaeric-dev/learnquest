@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\RegisterParentRequest;
 use App\Http\Resources\Api\ChildResource;
 use App\Models\Child;
 use App\Models\User;
@@ -12,6 +13,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\PersonalAccessToken;
+use App\Services\ParentPortal\ParentRegistrationService;
 
 class AuthController extends Controller
 {
@@ -86,6 +88,21 @@ class AuthController extends Controller
             'message' => 'Invalid email or password.',
             'code' => 'invalid_credentials',
         ], 401);
+    }
+
+    public function registerParent(
+        RegisterParentRequest $request,
+        ParentRegistrationService $registration,
+    ): JsonResponse {
+        $data = $request->validated();
+        $parent = $registration->register($data);
+
+        $response = $this->issueToken($parent, 'parent', $data['device_name'], [
+            'user' => $this->parentPayload($parent),
+        ]);
+        $response->setStatusCode(201);
+
+        return $response;
     }
 
     public function me(Request $request): JsonResponse

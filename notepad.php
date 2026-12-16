@@ -1,1 +1,6 @@
-php artisan tinker --execute="dump(['default_provider' => config('learnquest.gateways.default_provider'),'paystack_enabled' => config('learnquest.gateways.providers.paystack.enabled'),'paystack_key_mode' => str_starts_with((string) config('learnquest.gateways.providers.paystack.secret_key'), 'sk_test_') ? 'test' : (str_starts_with((string) config('learnquest.gateways.providers.paystack.secret_key'), 'sk_live_') ? 'live' : 'missing/invalid'),'webhook_secret_configured' => filled(config('learnquest.gateways.providers.paystack.webhook_secret')),'intasend_enabled' => config('learnquest.gateways.providers.intasend.enabled'),'paypal_enabled' => config('learnquest.gateways.providers.paypal.enabled'),]);"
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W6TMS5TJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>

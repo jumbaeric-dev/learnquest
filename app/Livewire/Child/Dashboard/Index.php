@@ -32,6 +32,8 @@ class Index extends Component
 
         $child = $loader->load($child);
 
+        $this->ageGroup = $ageBands->ageGroupFor($child);
+
         $this->dashboard = $dashboardService
             ->dashboard($child)
             ->toArray();

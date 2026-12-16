@@ -121,6 +121,13 @@ class ApiAuthTest extends TestCase
         $this->withToken($token)->withHeader('X-Child-Id', (string) $child->id)
             ->getJson('/api/v1/child/journey')
             ->assertOk();
+
+        $this->withToken($token)->withHeader('X-Child-Id', (string) $child->id)
+            ->postJson('/api/v1/child/daily-challenges/complete_lesson/claim')
+            ->assertOk()
+            ->assertJsonPath('data.saved', false)
+            ->assertJsonPath('data.preview', true);
+        $this->assertSame(0, $child->fresh()->xp);
     }
 
     public function test_a_child_token_cannot_use_the_parent_login_route(): void
@@ -132,5 +139,27 @@ class ApiAuthTest extends TestCase
             'password' => 'wrong-password',
             'device_name' => 'iphone',
         ])->assertStatus(401);
+    }
+
+    public function test_mobile_tokens_are_replaced_per_installation_not_per_platform(): void
+    {
+        $this->makeChild($this->makeParent());
+        $credentials = [
+            'username' => 'StarCaptain99',
+            'pin' => '1234',
+        ];
+
+        $this->postJson('/api/v1/auth/child/login', $credentials + [
+            'device_name' => 'android:install-one',
+        ])->assertOk();
+        $this->postJson('/api/v1/auth/child/login', $credentials + [
+            'device_name' => 'android:install-two',
+        ])->assertOk();
+        $this->assertDatabaseCount('personal_access_tokens', 2);
+
+        $this->postJson('/api/v1/auth/child/login', $credentials + [
+            'device_name' => 'android:install-one',
+        ])->assertOk();
+        $this->assertDatabaseCount('personal_access_tokens', 2);
     }
 }

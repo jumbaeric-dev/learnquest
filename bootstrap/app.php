@@ -18,13 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
-        // Trust the forwarding headers supplied by the local Ngrok tunnel.
-        $middleware->trustProxies(at: '*');
-
         $middleware->alias([
             'child' => \App\Http\Middleware\EnsureChildContext::class,
             'parent' => \App\Http\Middleware\EnsureParentContext::class,
             'api.child' => \App\Http\Middleware\EnsureApiChildContext::class,
+            'api.parent' => \App\Http\Middleware\EnsureApiParentContext::class,
             'api.locale' => \App\Http\Middleware\SetApiLocale::class,
             'abilities' => CheckAbilities::class,
             'ability' => CheckForAnyAbility::class,

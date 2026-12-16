@@ -44,6 +44,9 @@ class ChildAccountService
       $data["user_id"] = $user->id;
       $data["username"] = $username;
       $data["pin"] = Hash::make($pin);
+      $data["xp"] = 0;
+      $data["level"] = 1;
+      $data["is_active"] = true;
 
       return Child::create($data);
     });
@@ -65,7 +68,7 @@ class ChildAccountService
       return $this->suggestUsername((string) ($data["first_name"] ?? ""));
     }
 
-    if (Child::where("username", $username)->exists()) {
+    if (Child::whereRaw("LOWER(username) = ?", [Str::lower($username)])->exists()) {
       throw new RuntimeException(
         "The username '{$username}' is already taken."
       );
@@ -93,7 +96,7 @@ class ChildAccountService
       $base = "explorer";
     }
 
-    if (!Child::where("username", $base)->exists()) {
+    if (!Child::whereRaw("LOWER(username) = ?", [Str::lower($base)])->exists()) {
       return $base;
     }
 
@@ -102,7 +105,7 @@ class ChildAccountService
     do {
       $candidate = "{$base}-{$number}";
       $number++;
-    } while (Child::where("username", $candidate)->exists());
+    } while (Child::whereRaw("LOWER(username) = ?", [Str::lower($candidate)])->exists());
 
     return $candidate;
   }
@@ -127,7 +130,7 @@ class ChildAccountService
     while (count($suggestions) < $limit) {
       $candidate = $number === 1 ? $base : "{$base}-{$number}";
 
-      if (!Child::where("username", $candidate)->exists()) {
+      if (!Child::whereRaw("LOWER(username) = ?", [Str::lower($candidate)])->exists()) {
         $suggestions[] = $candidate;
       }
 

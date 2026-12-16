@@ -73,9 +73,16 @@ class HomeController extends ChildApiController
     ): JsonResponse {
         $child = $this->child();
 
-        $world = $request->validate([
+        $filters = $request->validate([
             'world' => ['nullable', 'string', 'max:100'],
-        ])['world'] ?? null;
+            'page' => ['nullable', 'integer', 'min:1'],
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+        $world = $filters['world'] ?? null;
+        $page = (int) ($filters['page'] ?? 1);
+        $perPage = (int) ($filters['per_page'] ?? 20);
+        $ageGroup = $ageBands->ageGroupFor($child);
+        $canonicalWorlds = ChildAgeBandService::CANONICAL_WORLD_SLUGS;
 
         $courses = Course::query()
             ->where('is_published', true)
@@ -83,22 +90,39 @@ class HomeController extends ChildApiController
                 $query->where('is_active', true)
                     ->when($world, fn ($q) => $q->where('slug', $world));
             })
+            ->where(function ($query) use ($canonicalWorlds, $ageGroup): void {
+                $query->whereHas('subject', fn ($subject) => $subject->whereNotIn('slug', $canonicalWorlds))
+                    ->orWhere(function ($canonical) use ($canonicalWorlds, $ageGroup): void {
+                        $canonical->whereHas('subject', fn ($subject) => $subject->whereIn('slug', $canonicalWorlds));
+
+                        if ($ageGroup === null) {
+                            $canonical->whereRaw('1 = 0');
+                        } else {
+                            $canonical->where('age_group', $ageGroup);
+                        }
+                    });
+            })
             ->with('subject')
             ->orderBy('subject_id')
             ->orderBy('position')
-            ->get()
-            ->filter(fn (Course $course): bool => $ageBands->allowsCourse($course, $child))
-            ->values();
+            ->paginate($perPage, ['*'], 'page', $page);
 
         $progress = $child->courseProgress()
-            ->whereIn('course_id', $courses->pluck('id'))
+            ->whereIn('course_id', $courses->getCollection()->pluck('id'))
             ->get()
             ->keyBy('course_id');
 
         return response()->json([
-            'data' => $courses
+            'data' => $courses->getCollection()
                 ->map(fn (Course $course): array => $presenter->courseCard($course, $progress->get($course->id)))
                 ->all(),
+            'meta' => [
+                'current_page' => $courses->currentPage(),
+                'per_page' => $courses->perPage(),
+                'last_page' => $courses->lastPage(),
+                'total' => $courses->total(),
+                'has_more' => $courses->hasMorePages(),
+            ],
         ]);
     }
 
