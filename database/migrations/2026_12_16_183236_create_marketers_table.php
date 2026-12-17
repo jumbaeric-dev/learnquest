@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('marketers', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->unique()->constrained()->restrictOnDelete();
             $table->string('referral_code', 16)->unique();
             $table->string('status', 20)->default('pending')->index();
             $table->timestamps();

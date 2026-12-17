@@ -35,7 +35,6 @@ class MarketerDashboardController extends Controller
             'paidEarnings' => $earnings(ReferralCommission::STATUS_PAID),
             'recentReferrals' => $referredUsers->latest()->limit(10)->get([
                 'id',
-                'name',
                 'created_at',
                 'referral_converted_at',
             ]),

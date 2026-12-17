@@ -19,7 +19,7 @@ class ReferralController extends Controller
             ->where('referral_code', $code)
             ->first();
 
-        if (!$marketer) {
+        if (! $marketer) {
             return redirect()->route('parent.register');
         }
 
@@ -32,7 +32,7 @@ class ReferralController extends Controller
             return redirect()->route('parent.dashboard');
         }
 
-        $cookieValue = $marketer->referral_code . '|' . now()->timestamp;
+        $cookieValue = $marketer->referral_code.'|'.now()->timestamp;
 
         return redirect()
             ->route('parent.register')

@@ -14,8 +14,8 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
-use Spatie\Permission\Models\Role;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class MarketerAuthController extends Controller
 {
@@ -78,7 +78,7 @@ class MarketerAuthController extends Controller
         ]);
 
         $email = Str::lower(trim($credentials['email']));
-        $key = 'marketer-login:' . hash('sha256', $email . '|' . ($request->ip() ?? 'unknown'));
+        $key = 'marketer-login:'.hash('sha256', $email.'|'.($request->ip() ?? 'unknown'));
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
             return back()
@@ -87,7 +87,7 @@ class MarketerAuthController extends Controller
         }
 
         $user = User::query()->whereRaw('LOWER(email) = ?', [$email])->first();
-        if (!$user || !$user->isMarketer() || !Hash::check($credentials['password'], $user->password)) {
+        if (! $user || ! $user->isMarketer() || ! Hash::check($credentials['password'], $user->password)) {
             RateLimiter::hit($key, 60);
 
             return back()->withErrors(['email' => 'Invalid email or password.'])->onlyInput('email');

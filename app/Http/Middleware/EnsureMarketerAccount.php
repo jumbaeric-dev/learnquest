@@ -11,7 +11,7 @@ class EnsureMarketerAccount
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
-        if (!$user || !$user->isMarketer() || !$user->marketer()->exists()) {
+        if (! $user || ! $user->isMarketer() || ! $user->marketer()->exists()) {
             abort(403);
         }
 

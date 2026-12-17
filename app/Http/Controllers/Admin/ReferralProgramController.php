@@ -58,8 +58,7 @@ class ReferralProgramController extends Controller
 
         if ($data['is_active'] && ($fixedAmountMinor < 1 && $percentageBasisPoints < 1)) {
             throw ValidationException::withMessages([
-                $data['commission_mode'] === 'fixed' ? 'fixed_amount' : 'percentage'
-                    => 'An active referral program needs a commission greater than zero.',
+                $data['commission_mode'] === 'fixed' ? 'fixed_amount' : 'percentage' => 'An active referral program needs a commission greater than zero.',
             ]);
         }
 

@@ -11,14 +11,14 @@ class ReferralCommissionService
 {
     public function recordFirstPaidConversion(Payment $payment, User $parent): void
     {
-        if (!$parent->referral_marketer_id || $parent->referral_converted_at !== null) {
+        if (! $parent->referral_marketer_id || $parent->referral_converted_at !== null) {
             return;
         }
 
         $parent->forceFill(['referral_converted_at' => $payment->paid_at ?? now()])->save();
 
         $settings = ReferralProgramSetting::current();
-        if (!$settings->is_active) {
+        if (! $settings->is_active) {
             return;
         }
 

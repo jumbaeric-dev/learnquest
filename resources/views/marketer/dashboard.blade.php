@@ -84,7 +84,7 @@
                     <tbody class="divide-y divide-white/10">
                         @forelse ($recentReferrals as $referral)
                             <tr>
-                                <td class="py-3 font-semibold">{{ $referral->name }}</td>
+                                <td class="py-3 font-semibold">Referral #{{ $referral->id }}</td>
                                 <td>{{ $referral->created_at->format('M j, Y') }}</td>
                                 <td>{{ $referral->referral_converted_at ? 'First payment' : 'Registered' }}</td>
                             </tr>
