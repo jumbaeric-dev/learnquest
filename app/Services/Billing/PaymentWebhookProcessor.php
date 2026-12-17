@@ -6,6 +6,7 @@ use App\Models\Payment;
 use App\Models\User;
 use App\Models\WebhookEvent;
 use App\Services\Billing\DTO\VerifiedPaymentWebhook;
+use App\Services\Referrals\ReferralCommissionService;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -16,7 +17,10 @@ use Illuminate\Support\Facades\Notification;
 /** Applies authenticated, normalized provider events exactly once. */
 class PaymentWebhookProcessor
 {
-    public function __construct(private readonly SubscriptionService $subscriptions) {}
+    public function __construct(
+        private readonly SubscriptionService $subscriptions,
+        private readonly ReferralCommissionService $referralCommissions,
+    ) {}
 
     /**
      * The DTO is trusted input from a provider adapter after signature verification.
@@ -144,7 +148,7 @@ class PaymentWebhookProcessor
                     return ['status' => 'failed', 'payment' => $payment->fresh(), 'event' => $event];
                 }
 
-                $parent = User::query()->findOrFail($payment->user_id);
+                $parent = User::query()->lockForUpdate()->findOrFail($payment->user_id);
                 $price = $payment->price()->first();
                 if (!$price) {
                     $event->forceFill([
@@ -183,6 +187,8 @@ class PaymentWebhookProcessor
                     'failure_code' => null,
                     'metadata' => $metadata,
                 ])->save();
+
+                $this->referralCommissions->recordFirstPaidConversion($payment, $parent);
 
                 $event->forceFill(['status' => WebhookEvent::STATUS_PROCESSED, 'processed_at' => now()])->save();
 

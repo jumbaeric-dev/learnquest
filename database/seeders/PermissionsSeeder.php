@@ -27,6 +27,7 @@ class PermissionsSeeder extends Seeder
 
             'view payments',
             'manage payments',
+            'manage referrals',
         ];
 
         foreach ($permissions as $permission) {

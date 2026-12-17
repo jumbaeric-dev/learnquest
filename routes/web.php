@@ -4,6 +4,10 @@ use App\Http\Controllers\Auth\ChildLoginController;
 use App\Http\Controllers\Auth\ParentAuthController;
 use App\Http\Controllers\Auth\ParentEmailVerificationController;
 use App\Http\Controllers\Auth\ParentPasswordResetController;
+use App\Http\Controllers\Auth\MarketerAuthController;
+use App\Http\Controllers\Admin\ReferralProgramController;
+use App\Http\Controllers\MarketerDashboardController;
+use App\Http\Controllers\ReferralController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\LocaleController;
 use App\Livewire\Child\Dashboard\Index as Dashboard;
@@ -26,6 +30,46 @@ use App\Services\Child\Context\CurrentChildService;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
+
+Route::get('/r/{code}', [ReferralController::class, 'visit'])
+  ->whereAlphaNumeric('code')
+  ->middleware('throttle:60,1')
+  ->name('referral.visit');
+
+Route::prefix('marketer')->name('marketer.')->group(function () {
+  Route::get('/register', [MarketerAuthController::class, 'showRegisterForm'])
+    ->name('register');
+  Route::post('/register', [MarketerAuthController::class, 'register'])
+    ->middleware('throttle:6,1')
+    ->name('register.submit');
+  Route::get('/login', [MarketerAuthController::class, 'showLoginForm'])
+    ->name('login');
+  Route::post('/login', [MarketerAuthController::class, 'login'])
+    ->middleware('throttle:5,1')
+    ->name('login.submit');
+
+  Route::middleware(['auth', 'marketer'])->group(function () {
+    Route::get('/', MarketerDashboardController::class)->name('dashboard');
+    Route::post('/logout', [MarketerAuthController::class, 'logout'])->name('logout');
+  });
+});
+
+Route::prefix('admin/referrals')
+  ->name('admin.referrals.')
+  ->middleware(['auth', 'can:manage referrals'])
+  ->group(function () {
+    Route::get('/', [ReferralProgramController::class, 'index'])->name('index');
+    Route::put('/settings', [ReferralProgramController::class, 'updateSettings'])->name('settings');
+    Route::post('/marketers/{marketer}/approve', [ReferralProgramController::class, 'approve'])
+      ->whereNumber('marketer')
+      ->name('marketers.approve');
+    Route::post('/marketers/{marketer}/suspend', [ReferralProgramController::class, 'suspend'])
+      ->whereNumber('marketer')
+      ->name('marketers.suspend');
+    Route::post('/commissions/{commission}/paid', [ReferralProgramController::class, 'markPaid'])
+      ->whereNumber('commission')
+      ->name('commissions.paid');
+  });
 
 Route::post('/contact', [ContactController::class, 'send'])
     ->middleware('throttle:5,1')

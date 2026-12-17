@@ -16,6 +16,7 @@ class RolesSeeder extends Seeder
             'child',
             'content_creator',
             'school_admin',
+            'marketer',
         ];
 
         foreach ($roles as $role) {

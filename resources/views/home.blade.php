@@ -1615,6 +1615,7 @@ $parentSignup = url('/parent/register'); // <-- set your real parent signup path
                             <li><a href="{{ $childLogin }}">Child login</a></li>
                             <li><a href="{{ $parentLogin }}">Parent login</a></li>
                             <li><a href="{{ $parentSignup }}">Sign up free</a></li>
+                            <li><a href="{{ route('marketer.register') }}">Become a LearnQuest partner</a></li>
                         </ul>
                     </div>
                     <div>

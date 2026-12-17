@@ -23,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'parent' => \App\Http\Middleware\EnsureParentContext::class,
             'api.child' => \App\Http\Middleware\EnsureApiChildContext::class,
             'api.parent' => \App\Http\Middleware\EnsureApiParentContext::class,
+            'marketer' => \App\Http\Middleware\EnsureMarketerAccount::class,
             'api.locale' => \App\Http\Middleware\SetApiLocale::class,
             'abilities' => CheckAbilities::class,
             'ability' => CheckForAnyAbility::class,

@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
@@ -15,7 +17,7 @@ use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 
-#[Fillable(["name", "email", "password", "free_plan_grandfathered", "locale"])]
+#[Fillable(["name", "email", "password", "free_plan_grandfathered", "locale", "referral_marketer_id"])]
 #[Hidden(["password", "remember_token"])]
 class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
@@ -34,6 +36,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
       "email_verified_at" => "datetime",
       "free_plan_grandfathered" => "boolean",
       "password" => "hashed",
+      "referral_converted_at" => "datetime",
     ];
   }
 
@@ -70,6 +73,21 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
   public function isSchoolAdmin(): bool
   {
     return $this->hasRole("school_admin");
+  }
+
+  public function isMarketer(): bool
+  {
+    return $this->hasRole("marketer");
+  }
+
+  public function marketer(): HasOne
+  {
+    return $this->hasOne(Marketer::class);
+  }
+
+  public function referralMarketer(): BelongsTo
+  {
+    return $this->belongsTo(Marketer::class, "referral_marketer_id");
   }
 
   public function children()

@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use App\Services\ParentPortal\ParentRegistrationService;
+use App\Services\Referrals\ReferralAttributionService;
 
 class ParentAuthController extends Controller
 {
@@ -93,7 +94,11 @@ class ParentAuthController extends Controller
     return view("auth.parent-register");
   }
 
-  public function register(Request $request, ParentRegistrationService $registration)
+  public function register(
+    Request $request,
+    ParentRegistrationService $registration,
+    ReferralAttributionService $attribution,
+  )
   {
     $data = $request->validate([
       "name" => ["required", "string", "max:255"],
@@ -107,7 +112,7 @@ class ParentAuthController extends Controller
       "password" => ["required", "confirmed", Password::min(8)],
     ]);
 
-    $user = $registration->register($data);
+    $user = $registration->register($data, $attribution->marketerIdFromRequest($request));
 
     Auth::login($user);
     
