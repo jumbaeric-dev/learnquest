@@ -35,9 +35,14 @@ class LearningWorldIconTest extends TestCase
         $unknown = Blade::render(
             '<x-lq.world-icon name="heroicon-o-not-a-real-icon" />'
         );
+        $unavailable = Blade::render(
+            '<x-lq.world-icon name="heroicon-o-brain" fallback="🏅" />'
+        );
 
         $this->assertStringContainsString('🌍', $missing);
         $this->assertStringContainsString('🌍', $unknown);
+        $this->assertStringContainsString('🏅', $unavailable);
+        $this->assertStringNotContainsString('heroicon-o-brain', $unavailable);
         $this->assertStringNotContainsString(
             'heroicon-o-not-a-real-icon',
             $unknown

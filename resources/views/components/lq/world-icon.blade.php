@@ -16,7 +16,6 @@
         'heroicon-o-beaker',
         'heroicon-o-bolt',
         'heroicon-o-book-open',
-        'heroicon-o-brain',
         'heroicon-o-calculator',
         'heroicon-o-chat-bubble-left-right',
         'heroicon-o-code-bracket',
