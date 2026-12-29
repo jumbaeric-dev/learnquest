@@ -2,11 +2,14 @@
 
 namespace App\Filament\Resources\Parents;
 
+use App\Filament\Resources\Parents\Pages\EditParent;
 use App\Filament\Resources\Parents\Pages\ListParents;
+use App\Filament\Resources\Parents\Schemas\ParentForm;
 use App\Filament\Resources\Parents\Tables\ParentsTable;
 use App\Models\User;
 use BackedEnum;
 use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -18,7 +21,7 @@ class ParentResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Learners';
+    protected static string|\UnitEnum|null $navigationGroup = 'Users';
 
     protected static ?string $navigationLabel = 'Parents';
 
@@ -27,6 +30,11 @@ class ParentResource extends Resource
     public static function table(Table $table): Table
     {
         return ParentsTable::configure($table);
+    }
+
+    public static function form(Schema $schema): Schema
+    {
+        return ParentForm::configure($schema);
     }
 
     /** @return Builder<User> */
@@ -51,7 +59,9 @@ class ParentResource extends Resource
 
     public static function canEdit(Model $record): bool
     {
-        return false;
+        return $record instanceof User
+            && $record->isParent()
+            && (auth()->user()?->isAdmin() ?? false);
     }
 
     public static function canDelete(Model $record): bool
@@ -68,6 +78,7 @@ class ParentResource extends Resource
     {
         return [
             'index' => ListParents::route('/'),
+            'edit' => EditParent::route('/{record}/edit'),
         ];
     }
 }

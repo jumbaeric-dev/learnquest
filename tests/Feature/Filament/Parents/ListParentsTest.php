@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Filament\Parents;
 
+use App\Filament\Resources\Parents\Pages\EditParent;
 use App\Filament\Resources\Parents\Pages\ListParents;
-use App\Filament\Resources\Parents\ParentResource;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\RolesSeeder;
@@ -58,9 +58,47 @@ class ListParentsTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_parents_list_does_not_allow_creating_or_modifying_parent_accounts(): void
+    public function test_admin_can_edit_parent_name_and_email_without_changing_parent_role(): void
     {
-        $this->assertFalse(ParentResource::canCreate());
-        $this->assertFalse(ParentResource::canDeleteAny());
+        $parent = User::factory()->create([
+            'name' => 'Old Parent Name',
+            'email' => 'old-parent@example.test',
+            'email_verified_at' => now(),
+        ]);
+        $parent->assignRole('parent');
+
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+
+        $this->actingAs($admin)
+            ->get("/admin/parents/{$parent->id}/edit")
+            ->assertOk();
+
+        Livewire::test(EditParent::class, ['record' => $parent->getRouteKey()])
+            ->fillForm([
+                'name' => 'Updated Parent Name',
+                'email' => 'updated-parent@example.test',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $parent->refresh();
+        $this->assertSame('Updated Parent Name', $parent->name);
+        $this->assertSame('updated-parent@example.test', $parent->email);
+        $this->assertNull($parent->email_verified_at);
+        $this->assertTrue($parent->isParent());
+    }
+
+    public function test_non_admin_with_user_management_permission_cannot_edit_parent_accounts(): void
+    {
+        $parent = User::factory()->create();
+        $parent->assignRole('parent');
+
+        $schoolAdmin = User::factory()->create();
+        $schoolAdmin->assignRole('school_admin');
+
+        $this->actingAs($schoolAdmin)
+            ->get("/admin/parents/{$parent->id}/edit")
+            ->assertForbidden();
     }
 }
