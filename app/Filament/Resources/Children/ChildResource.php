@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Children;
 use App\Filament\Resources\Children\Pages\CreateChild;
 use App\Filament\Resources\Children\Pages\EditChild;
 use App\Filament\Resources\Children\Pages\ListChildren;
+use App\Filament\Resources\Children\RelationManagers\BadgesRelationManager;
 use App\Filament\Resources\Children\Schemas\ChildForm;
 use App\Filament\Resources\Children\Tables\ChildrenTable;
 use App\Models\Child;
@@ -13,7 +14,6 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Filament\Resources\Children\RelationManagers\BadgesRelationManager;
 
 class ChildResource extends Resource
 {
@@ -22,11 +22,12 @@ class ChildResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
 
     protected static ?string $recordTitleAttribute = 'Child';
-    protected static string|\UnitEnum|null $navigationGroup = 'Learners';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Users';
 
     protected static ?string $navigationLabel = 'Children';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema
     {
